@@ -1,0 +1,45 @@
+# Secrets and environment configurations
+.env
+.env.*
+secrets.json
+*.key
+
+# Python Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+python-env/
+
+# Python caching
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+logs/
+
+# Build and distribution files
+dist/
+build/
+*.egg-info/
+node_modules/

@@ -1,0 +1,627 @@
+{
+  "total_apps": 100,
+  "auth_distribution": {
+    "OAuth2": 52,
+    "Token": 49,
+    "API Key": 62,
+    "Basic": 16,
+    "Other": 4
+  },
+  "gating_distribution": {
+    "Self-serve": 60,
+    "Gated": 40
+  },
+  "category_gating": {
+    "CRM and Sales": {
+      "Self-serve": 9,
+      "Gated": 1
+    },
+    "Support and Helpdesk": {
+      "Self-serve": 9,
+      "Gated": 1
+    },
+    "Communications and Messaging": {
+      "Self-serve": 6,
+      "Gated": 4
+    },
+    "Marketing, Ads, Email and Social": {
+      "Self-serve": 5,
+      "Gated": 5
+    },
+    "Ecommerce": {
+      "Self-serve": 5,
+      "Gated": 5
+    },
+    "Data, SEO and Scraping": {
+      "Self-serve": 6,
+      "Gated": 4
+    },
+    "Developer, Infra and Data platforms": {
+      "Self-serve": 6,
+      "Gated": 4
+    },
+    "Productivity and Project Management": {
+      "Self-serve": 2,
+      "Gated": 8
+    },
+    "Finance and Fintech": {
+      "Self-serve": 5,
+      "Gated": 5
+    },
+    "AI, Research and Media-native": {
+      "Self-serve": 6,
+      "Gated": 3
+    },
+    "AI & Document Processing": {
+      "Self-serve": 1,
+      "Gated": 0
+    }
+  },
+  "buildability_distribution": {
+    "Yes": 67,
+    "No": 33
+  },
+  "blocker_distribution": {
+    "Partner-gated / Sales-only": 32,
+    "Complex Auth/Technical Limits": 1
+  },
+  "easy_wins_count": 43,
+  "outreach_needed_count": 40,
+  "easy_wins": [
+    {
+      "name": "Twenty",
+      "category": "CRM and Sales",
+      "description": "An open-source CRM platform designed to manage customers, pipelines, and workflows with customizable schemas.",
+      "auth": [
+        "OAuth2",
+        "Token"
+      ],
+      "url": "https://docs.twenty.com/developers/introduction"
+    },
+    {
+      "name": "Podio",
+      "category": "CRM and Sales",
+      "description": "A customizable collaborative work platform and CRM that allows teams to manage projects, tasks, and customer relations.",
+      "auth": [
+        "OAuth2",
+        "API Key",
+        "Token"
+      ],
+      "url": "https://developers.podio.com/"
+    },
+    {
+      "name": "Zoho CRM",
+      "category": "CRM and Sales",
+      "description": "A comprehensive customer relationship management platform that helps businesses manage sales, marketing, and support processes.",
+      "auth": [
+        "OAuth2",
+        "API Key"
+      ],
+      "url": "https://www.zoho.com/crm/developer/docs/api/v8/"
+    },
+    {
+      "name": "Close",
+      "category": "CRM and Sales",
+      "description": "A CRM and sales engagement platform designed to help sales teams manage leads, contacts, pipelines, and communications.",
+      "auth": [
+        "API Key",
+        "OAuth2",
+        "Basic"
+      ],
+      "url": "https://developer.close.com/"
+    },
+    {
+      "name": "Copper",
+      "category": "CRM and Sales",
+      "description": "A CRM platform designed specifically for Google Workspace users to manage contacts, leads, opportunities, and activities.",
+      "auth": [
+        "API Key",
+        "OAuth2",
+        "Token"
+      ],
+      "url": "https://developer.copper.com/introduction/authentication.html"
+    },
+    {
+      "name": "Freshdesk",
+      "category": "Support and Helpdesk",
+      "description": "A cloud-based customer support platform and ticketing system that helps companies manage customer service.",
+      "auth": [
+        "API Key",
+        "Basic"
+      ],
+      "url": "https://developers.freshdesk.com/api"
+    },
+    {
+      "name": "Front",
+      "category": "Support and Helpdesk",
+      "description": "A customer operations platform that combines emails, chats, and SMS messages into collaborative shared inboxes.",
+      "auth": [
+        "OAuth2",
+        "Token"
+      ],
+      "url": "https://dev.frontapp.com/docs/core-api-getting-started"
+    },
+    {
+      "name": "LiveAgent",
+      "category": "Support and Helpdesk",
+      "description": "Omnichannel customer support, live chat, and helpdesk ticketing software.",
+      "auth": [
+        "API Key"
+      ],
+      "url": "https://support.liveagent.com/docs/api/v3/"
+    },
+    {
+      "name": "Plain",
+      "category": "Support and Helpdesk",
+      "description": "An API-first support platform and helpdesk designed for engineering-led teams.",
+      "auth": [
+        "API Key"
+      ],
+      "url": "https://www.plain.com/docs/graphql/introduction"
+    },
+    {
+      "name": "Gorgias",
+      "category": "Support and Helpdesk",
+      "description": "A customer support and helpdesk platform built specifically for e-commerce merchants.",
+      "auth": [
+        "Basic",
+        "API Key",
+        "OAuth2"
+      ],
+      "url": "https://developers.gorgias.com"
+    },
+    {
+      "name": "Help Scout",
+      "category": "Support and Helpdesk",
+      "description": "Customer support platform offering shared inboxes, knowledge base docs, and customer management.",
+      "auth": [
+        "OAuth2",
+        "API Key",
+        "Basic"
+      ],
+      "url": "https://developer.helpscout.com/"
+    },
+    {
+      "name": "Twilio",
+      "category": "Communications and Messaging",
+      "description": "A service providing features in the Communications and Messaging domain.",
+      "auth": [
+        "API Key",
+        "Basic"
+      ],
+      "url": "https://apitracker.io/a/twilio"
+    },
+    {
+      "name": "Zoho Cliq",
+      "category": "Communications and Messaging",
+      "description": "A team communication and collaboration software providing messaging, channels, bots, and audio/video calling.",
+      "auth": [
+        "OAuth2"
+      ],
+      "url": "https://www.zoho.com/cliq/help/restapi/v2/"
+    },
+    {
+      "name": "Pumble",
+      "category": "Communications and Messaging",
+      "description": "A team chat and collaboration platform that allows team communication via channels and direct messages.",
+      "auth": [
+        "API Key",
+        "Token"
+      ],
+      "url": "https://docs.pumble.com/"
+    },
+    {
+      "name": "WhatsApp Business",
+      "category": "Communications and Messaging",
+      "description": "A platform and suite of APIs allowing businesses to communicate with customers on WhatsApp, including sending notifications, managing business accounts, and automating messaging.",
+      "auth": [
+        "Token",
+        "OAuth2"
+      ],
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started/"
+    }
+  ],
+  "outreach_needed": [
+    {
+      "name": "DealCloud",
+      "category": "CRM and Sales",
+      "description": "An enterprise CRM and deal management platform purpose-built for investment banking, private equity, and financial services.",
+      "auth": [
+        "API Key",
+        "Token"
+      ],
+      "url": "https://api.docs.dealcloud.com/docs",
+      "blocker": "Partner/Sales barrier"
+    },
+    {
+      "name": "Gladly",
+      "category": "Support and Helpdesk",
+      "description": "A customer service platform centered around people instead of tickets, enabling personalized, omnichannel communication.",
+      "auth": [
+        "Basic",
+        "OAuth2",
+        "Token"
+      ],
+      "url": "https://developer.gladly.com/",
+      "blocker": "Partner/Sales barrier"
+    },
+    {
+      "name": "Slack",
+      "category": "Communications and Messaging",
+      "description": "A service providing features in the Communications and Messaging domain.",
+      "auth": [
+        "OAuth2"
+      ],
+      "url": "https://docs.slack.dev/authentication/",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "Lark (Larksuite)",
+      "category": "Communications and Messaging",
+      "description": "A service providing features in the Communications and Messaging domain.",
+      "auth": [
+        "API Key"
+      ],
+      "url": "https://open.larksuite.com/open-apis/auth/v3/tenant_access_token/internal",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "Discord",
+      "category": "Communications and Messaging",
+      "description": "A service providing features in the Communications and Messaging domain.",
+      "auth": [
+        "OAuth2",
+        "Token"
+      ],
+      "url": "https://docs.discord.com/developers/reference",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "Aircall",
+      "category": "Communications and Messaging",
+      "description": "A service providing features in the Communications and Messaging domain.",
+      "auth": [
+        "Basic"
+      ],
+      "url": "https://developer.aircall.io/api-references/",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "Google Ads",
+      "category": "Marketing, Ads, Email and Social",
+      "description": "A service providing features in the Marketing, Ads, Email and Social domain.",
+      "auth": [
+        "OAuth2"
+      ],
+      "url": "https://developers.google.com/google-ads/api",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "LinkedIn Ads",
+      "category": "Marketing, Ads, Email and Social",
+      "description": "APIs for programmatically managing LinkedIn advertising campaigns, creatives, target audiences, and reporting.",
+      "auth": [
+        "OAuth2",
+        "Token"
+      ],
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/",
+      "blocker": "Partner/Sales barrier"
+    },
+    {
+      "name": "GoHighLevel",
+      "category": "Marketing, Ads, Email and Social",
+      "description": "A service providing features in the Marketing, Ads, Email and Social domain.",
+      "auth": [
+        "OAuth2",
+        "API Key"
+      ],
+      "url": "https://marketplace.gohighlevel.com/docs/",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "Mailchimp",
+      "category": "Marketing, Ads, Email and Social",
+      "description": "A service providing features in the Marketing, Ads, Email and Social domain.",
+      "auth": [
+        "API Key"
+      ],
+      "url": "https://mailchimp.com/developer/marketing/docs/fundamentals/",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "systeme.io",
+      "category": "Marketing, Ads, Email and Social",
+      "description": "A service providing features in the Marketing, Ads, Email and Social domain.",
+      "auth": [
+        "API Key"
+      ],
+      "url": "https://thatmarketingbuddy.com/api/systeme-io",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "WooCommerce",
+      "category": "Ecommerce",
+      "description": "A service providing features in the Ecommerce domain.",
+      "auth": [
+        "API Key",
+        "Basic"
+      ],
+      "url": "https://developer.woocommerce.com/docs/apis/rest-api/",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "BigCommerce",
+      "category": "Ecommerce",
+      "description": "A service providing features in the Ecommerce domain.",
+      "auth": [
+        "OAuth2"
+      ],
+      "url": "https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/api-accounts",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "Salesforce Commerce Cloud",
+      "category": "Ecommerce",
+      "description": "A service providing features in the Ecommerce domain.",
+      "auth": [
+        "API Key"
+      ],
+      "url": "https://developer.salesforce.com/docs/commerce/commerce-api/overview",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "Squarespace",
+      "category": "Ecommerce",
+      "description": "A service providing features in the Ecommerce domain.",
+      "auth": [
+        "OAuth2",
+        "API Key"
+      ],
+      "url": "https://developers.squarespace.com/commerce-apis/overview",
+      "blocker": "Partner/sales gate required to access API."
+    }
+  ],
+  "verification": {
+    "first_pass": {
+      "auth_acc": 93.33333333333333,
+      "ss_acc": 60.0,
+      "b_acc": 66.66666666666666,
+      "overall_acc": 73.33333333333333
+    },
+    "final_pass": {
+      "auth_acc": 93.33333333333333,
+      "ss_acc": 60.0,
+      "b_acc": 66.66666666666666,
+      "overall_acc": 73.33333333333333
+    },
+    "corrections_made": 7,
+    "sample_size": 15,
+    "sample_details": [
+      {
+        "app_name": "Salesforce",
+        "auth_match": true,
+        "auth_extracted": [
+          "OAuth2",
+          "Token"
+        ],
+        "auth_gt": "OAuth2",
+        "self_serve_match": false,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Gated",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "HubSpot",
+        "auth_match": true,
+        "auth_extracted": [
+          "OAuth2",
+          "Token",
+          "API Key"
+        ],
+        "auth_gt": "OAuth2",
+        "self_serve_match": true,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Pipedrive",
+        "auth_match": true,
+        "auth_extracted": [
+          "OAuth2",
+          "API Key"
+        ],
+        "auth_gt": "OAuth2",
+        "self_serve_match": true,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Zendesk",
+        "auth_match": true,
+        "auth_extracted": [
+          "OAuth2",
+          "API Key",
+          "Basic",
+          "Token"
+        ],
+        "auth_gt": "OAuth2",
+        "self_serve_match": true,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Slack",
+        "auth_match": true,
+        "auth_extracted": [
+          "OAuth2"
+        ],
+        "auth_gt": "OAuth2",
+        "self_serve_match": false,
+        "self_serve_extracted": "Gated",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": false,
+        "buildability_extracted": "No",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Twilio",
+        "auth_match": true,
+        "auth_extracted": [
+          "API Key",
+          "Basic"
+        ],
+        "auth_gt": "API Key",
+        "self_serve_match": true,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Mailchimp",
+        "auth_match": true,
+        "auth_extracted": [
+          "API Key"
+        ],
+        "auth_gt": "API Key",
+        "self_serve_match": false,
+        "self_serve_extracted": "Gated",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": false,
+        "buildability_extracted": "No",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Shopify",
+        "auth_match": true,
+        "auth_extracted": [
+          "OAuth2",
+          "Token",
+          "API Key"
+        ],
+        "auth_gt": "OAuth2",
+        "self_serve_match": true,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "WooCommerce",
+        "auth_match": true,
+        "auth_extracted": [
+          "API Key",
+          "Basic"
+        ],
+        "auth_gt": "API Key",
+        "self_serve_match": false,
+        "self_serve_extracted": "Gated",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": false,
+        "buildability_extracted": "No",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "GitHub",
+        "auth_match": false,
+        "auth_extracted": [
+          "Token"
+        ],
+        "auth_gt": "OAuth2",
+        "self_serve_match": false,
+        "self_serve_extracted": "Gated",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": false,
+        "buildability_extracted": "No",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Vercel",
+        "auth_match": true,
+        "auth_extracted": [
+          "Token"
+        ],
+        "auth_gt": "Token",
+        "self_serve_match": false,
+        "self_serve_extracted": "Gated",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": false,
+        "buildability_extracted": "No",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Supabase",
+        "auth_match": true,
+        "auth_extracted": [
+          "API Key",
+          "Token"
+        ],
+        "auth_gt": "API Key",
+        "self_serve_match": true,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Notion",
+        "auth_match": true,
+        "auth_extracted": [
+          "OAuth2",
+          "Token",
+          "Basic"
+        ],
+        "auth_gt": "Token",
+        "self_serve_match": true,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Stripe",
+        "auth_match": true,
+        "auth_extracted": [
+          "API Key"
+        ],
+        "auth_gt": "API Key",
+        "self_serve_match": true,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Plaid",
+        "auth_match": true,
+        "auth_extracted": [
+          "API Key",
+          "Token"
+        ],
+        "auth_gt": "API Key",
+        "self_serve_match": true,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      }
+    ]
+  }
+}

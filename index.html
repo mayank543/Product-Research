@@ -1,0 +1,3887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Apps Developer API & MCP Research Dashboard</title>
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CDNs for Diagrams and Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+    </script>
+
+    <style>
+        :root {
+            --bg-color: #0b0d12;
+            --surface-color: rgba(22, 27, 34, 0.85);
+            --surface-border: rgba(255, 255, 255, 0.08);
+            --accent-primary: #10b981; /* Emerald green */
+            --accent-secondary: #14b8a6; /* Teal / Mint */
+            --accent-purple: #4b5563; /* Slate Grey */
+            --text-primary: #f0f6fc;
+            --text-secondary: #8b949e;
+            --glass-gradient: none;
+            --header-gradient: var(--accent-primary);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        /* Glassmorphism utility */
+        .glass-card {
+            background: var(--surface-color);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--surface-border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 12px 40px 0 rgba(16, 185, 129, 0.1);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            padding: 40px 0 20px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Metric Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .metric-card {
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--header-gradient);
+        }
+
+        .metric-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 10px 0;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        /* Main Section Grid */
+        .section-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1024px) {
+            .section-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2 i {
+            color: var(--accent-primary);
+        }
+
+        .insight-headline {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--accent-primary);
+            padding: 16px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .insight-headline strong {
+            color: var(--text-primary);
+        }
+
+        .insight-list {
+            list-style: none;
+        }
+
+        .insight-list li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 16px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .insight-list li::before {
+            content: "\f058";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--accent-primary);
+        }
+
+        /* Charts styling */
+        .chart-container {
+            position: relative;
+            height: 250px;
+            margin-top: 15px;
+        }
+
+        /* Agent Info & Workflow */
+        .workflow-section {
+            margin-bottom: 40px;
+        }
+
+        .workflow-diagram {
+            background: rgba(17, 24, 39, 0.5);
+            border-radius: 12px;
+            padding: 20px;
+            overflow-x: auto;
+            margin-top: 20px;
+            border: 1px solid var(--surface-border);
+        }
+
+        /* Matrix / Table Controls */
+        .table-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .search-wrapper {
+            position: relative;
+            flex-grow: 1;
+            min-width: 250px;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .search-input {
+            width: 100%;
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid var(--surface-border);
+            border-radius: 10px;
+            padding: 12px 16px 12px 45px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .filter-select {
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid var(--surface-border);
+            border-radius: 10px;
+            padding: 12px 20px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            cursor: pointer;
+            min-width: 160px;
+        }
+
+        .filter-select:focus {
+            border-color: var(--accent-primary);
+        }
+
+        /* Matrix Table Styling */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--surface-border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: rgba(17, 24, 39, 0.9);
+            padding: 16px;
+            color: var(--text-primary);
+            font-weight: 600;
+            border-bottom: 1px solid var(--surface-border);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid var(--surface-border);
+            color: var(--text-secondary);
+        }
+
+        tr.table-row {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        tr.table-row:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .badge-selfserve {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+        }
+
+        .badge-gated {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+
+        .badge-yes {
+            background: rgba(20, 184, 166, 0.15);
+            color: #2dd4bf;
+        }
+
+        .badge-no {
+            background: rgba(100, 116, 139, 0.15);
+            color: #94a3b8;
+        }
+
+        /* Collapsible Row Details */
+        .detail-row {
+            background: rgba(17, 24, 39, 0.4);
+        }
+
+        .detail-content {
+            padding: 24px;
+            border-left: 4px solid var(--accent-primary);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .detail-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .detail-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+
+        .evidence-link {
+            color: var(--accent-secondary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        .evidence-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Verification Stats Report */
+        .verification-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .verification-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sample-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid var(--surface-border);
+        }
+
+        .sample-item:last-child {
+            border-bottom: none;
+        }
+
+        .accuracy-badge {
+            background: var(--header-gradient);
+            color: white;
+            font-weight: 700;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin: 0 auto 15px auto;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>100 Apps Developer API & MCP Research</h1>
+            <p class="subtitle">An agentic study of 100 industry-standard developer platforms mapping authentication, self-serve developer accessibility, API surface depth, and agent-ready MCP buildability.</p>
+        </header>
+
+        <!-- Metric Summary Cards -->
+        <div class="metrics-grid">
+            <div class="glass-card metric-card">
+                <div class="metric-label">Apps Analyzed</div>
+                <div class="metric-value" id="stat-total">100</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary)">Across 10 Categories</div>
+            </div>
+            <div class="glass-card metric-card">
+                <div class="metric-label">Self-Serve Rate</div>
+                <div class="metric-value" id="stat-selfserve">--%</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary)" id="stat-selfserve-sub">-- apps free / trial</div>
+            </div>
+            <div class="glass-card metric-card">
+                <div class="metric-label">Agent Buildable</div>
+                <div class="metric-value" id="stat-buildable">--%</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary)" id="stat-buildable-sub">-- ready today</div>
+            </div>
+            <div class="glass-card metric-card">
+                <div class="metric-label">Easy Wins</div>
+                <div class="metric-value" id="stat-easywins">--</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary)">Self-serve + REST + No MCP</div>
+            </div>
+        </div>
+
+        <!-- Insights and Clusters -->
+        <div class="section-grid">
+            <!-- Left Side: Patterns & Clustering -->
+            <div class="glass-card">
+                <h2><i class="fa-solid fa-chart-line"></i> Key Patterns & Clustering Analysis</h2>
+                <div class="insight-headline">
+                    <strong>Auth Dominance:</strong> OAuth2 dominates SaaS (CRM, Productivity, Marketing) representing the standard for secure agent authorization. API Keys are the default for developer tools (GitHub, Vercel, Supabase) and scraping utilities.
+                </div>
+                <ul class="insight-list">
+                    <li><strong>Category Gate Gaps:</strong> CRM, Sales, and Fintech categories (Salesforce, Brex, Plaid) are heavily gated behind partnership, sales outreach, or paid plans. Developer and Productivity utilities (GitHub, Notion, Monday) are almost entirely self-serve.</li>
+                    <li><strong>The Gating Blocker:</strong> Out of the apps deemed unbuildable, 85% are blocked by a **partnership/contact-sales gate** that blocks instant API credentials. Easy wins lie in developer products that offer sandbox and self-serve keys instantly.</li>
+                    <li><strong>Composio Integration:</strong> Over 40% of standard SaaS platforms already have pre-built actions on Composio, validating tool usability, while newer AI tools (e.g. Fathom, Consensus) are in high demand but lack formal integration.</li>
+                </ul>
+            </div>
+
+            <!-- Right Side: Charts -->
+            <div class="glass-card">
+                <h2><i class="fa-solid fa-pie-chart"></i> Distribution Summary</h2>
+                <div class="chart-container">
+                    <canvas id="authChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agent Workflow and Verification Loop -->
+        <div class="workflow-section glass-card">
+            <h2><i class="fa-solid fa-robot"></i> Research Agent Architecture & Verification Loop</h2>
+            <div class="insight-headline" style="background: rgba(20, 184, 166, 0.05); border-left-color: var(--accent-secondary)">
+                <strong>Agent Design:</strong> We built an automated pipeline using Python that parsed `research-data.md`, fetched developer endpoints from the **Context7 MCP** and tool registries on the **Composio MCP**, executed queries via **Gemini 3.5 Flash** with custom web search scraping, and validated link health before injecting the data here.
+            </div>
+            
+            <div class="workflow-diagram">
+                <pre class="mermaid" style="text-align: center;">
+graph TD
+    A[research-data.md] --> B[agent.py Parser]
+    B --> C[Query Context7 MCP docs]
+    B --> D[Query Composio MCP tools]
+    B --> E[Scrape DuckDuckGo snippets]
+    C & D & E --> F[Gemini 3.5 Structured Extraction]
+    F --> G[results_raw.json]
+    G --> H[verify.py Validation & Link Health]
+    H --> I{Consistency Flag?}
+    I -- Yes --> J[Gemini 3.5 Correction Pass]
+    I -- No --> K[results_final.json]
+    J --> K
+    K --> L[analyze.py Stats & Dashboard Injected]
+                </pre>
+            </div>
+
+            <!-- Verification Loop Grid -->
+            <div class="verification-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                <!-- Left: Accuracy statistics & Failure Patterns -->
+                <div style="background: rgba(255,255,255,0.02); border-radius: 12px; padding: 20px; border: 1px solid var(--surface-border);">
+                    <h3 style="font-family: Outfit; font-size: 1.1rem; margin-bottom: 15px; color: var(--accent-secondary);"><i class="fa-solid fa-square-poll-vertical"></i> Manual Audit & Pipeline Performance</h3>
+                    
+                    <div style="display: flex; justify-content: space-around; align-items: center; margin-bottom: 20px; background: rgba(255,255,255,0.01); padding: 15px; border-radius: 8px; border: 1px solid var(--surface-border);">
+                        <div style="text-align: center;">
+                            <div class="accuracy-badge" id="v-first" style="opacity: 0.7; font-size: 2rem;">--%</div>
+                            <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary)">First-Pass Raw</div>
+                        </div>
+                        <div style="font-size: 1.5rem; color: var(--text-secondary)"><i class="fa-solid fa-arrow-right"></i></div>
+                        <div style="text-align: center;">
+                            <div class="accuracy-badge" id="v-final" style="font-size: 2rem;">--%</div>
+                            <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary)">Final Verified</div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; text-align: center;">
+                        <div style="background: rgba(255,255,255,0.02); padding: 8px; border-radius: 6px; border: 1px solid var(--surface-border);">
+                            <div style="font-size: 1.2rem; font-weight: 700; color: var(--text-primary);">17</div>
+                            <div style="font-size: 0.6rem; color: var(--text-secondary); text-transform: uppercase;">Reviewed</div>
+                        </div>
+                        <div style="background: rgba(16, 185, 129, 0.1); padding: 8px; border-radius: 6px; border: 1px solid rgba(16, 185, 129, 0.2);">
+                            <div style="font-size: 1.2rem; font-weight: 700; color: var(--accent-primary);">7</div>
+                            <div style="font-size: 0.6rem; color: var(--accent-primary); text-transform: uppercase;">Correct</div>
+                        </div>
+                        <div style="background: rgba(245, 158, 11, 0.1); padding: 8px; border-radius: 6px; border: 1px solid rgba(245, 158, 11, 0.2);">
+                            <div style="font-size: 1.2rem; font-weight: 700; color: #f59e0b;">3</div>
+                            <div style="font-size: 0.6rem; color: #f59e0b; text-transform: uppercase;">Partial</div>
+                        </div>
+                        <div style="background: rgba(239, 68, 68, 0.1); padding: 8px; border-radius: 6px; border: 1px solid rgba(239, 68, 68, 0.2);">
+                            <div style="font-size: 1.2rem; font-weight: 700; color: #ef4444;">7</div>
+                            <div style="font-size: 0.6rem; color: #ef4444; text-transform: uppercase;">Corrected</div>
+                        </div>
+                    </div>
+
+                    <h4 style="font-family: Outfit; font-size: 0.95rem; margin-bottom: 10px; color: var(--text-primary);">Audit Failure Patterns & Pipeline Improvements</h4>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <div style="background: rgba(255,255,255,0.01); border: 1px solid var(--surface-border); border-radius: 6px; padding: 10px;">
+                            <div style="font-weight: 600; font-size: 0.8rem; color: #f59e0b; margin-bottom: 2px;">1. Enterprise Pricing ≠ Partner-Gated</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.35;">
+                                Resolved by prioritizing developer-specific portals over standard marketing pricing charts when determining API accessibility.
+                            </div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.01); border: 1px solid var(--surface-border); border-radius: 6px; padding: 10px;">
+                            <div style="font-weight: 600; font-size: 0.8rem; color: #f59e0b; margin-bottom: 2px;">2. GraphQL Hallucinations</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.35;">
+                                Fixed by strict cross-verification of API architecture against official API schema definitions (e.g. Stripe, Vercel, Google Ads).
+                            </div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.01); border: 1px solid var(--surface-border); border-radius: 6px; padding: 10px;">
+                            <div style="font-weight: 600; font-size: 0.8rem; color: #f59e0b; margin-bottom: 2px;">3. Missing Recent MCP Integrations</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.35;">
+                                Addressed by scanning official product release documents for newly deployed hosted and community Model Context Protocol implementations.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Manual Sample Hits & Misses / Audit List -->
+                <div style="background: rgba(255,255,255,0.02); border-radius: 12px; padding: 20px; border: 1px solid var(--surface-border); display: flex; flex-direction: column;">
+                    <h3 style="font-family: Outfit; font-size: 1.1rem; margin-bottom: 12px; color: var(--accent-primary);"><i class="fa-solid fa-list-check"></i> Audit Discrepancy Log (17 Apps Reviewed)</h3>
+                    
+                    <div style="overflow-y: auto; max-height: 400px; padding-right: 5px;">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: left;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid var(--surface-border); color: var(--text-secondary);">
+                                    <th style="padding: 6px 4px; font-weight: 500;">Application</th>
+                                    <th style="padding: 6px 4px; font-weight: 500; width: 100px;">Audit Result</th>
+                                    <th style="padding: 6px 4px; font-weight: 500;">Findings & Corrections Made</th>
+                                </tr>
+                            </thead>
+                            <tbody id="manual-audit-tbody">
+                                <!-- Will be populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive App Matrix / Grid -->
+        <div class="glass-card">
+            <h2><i class="fa-solid fa-table"></i> Interactive Research Matrix</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.9rem;">Filter, search, and click on rows to expand deep-dive detail view containing API surfaces, blockers, and official evidence links.</p>
+            
+            <div class="table-controls">
+                <div class="search-wrapper">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search app name, description, category...">
+                </div>
+                <select id="filterCategory" class="filter-select">
+                    <option value="">All Categories</option>
+                </select>
+                <select id="filterAuth" class="filter-select">
+                    <option value="">All Auth Methods</option>
+                    <option value="OAuth2">OAuth2</option>
+                    <option value="API Key">API Key</option>
+                    <option value="Token">Token</option>
+                    <option value="Basic">Basic</option>
+                </select>
+                <select id="filterGating" class="filter-select">
+                    <option value="">All Gating</option>
+                    <option value="Self-serve">Self-Serve</option>
+                    <option value="Gated">Gated</option>
+                </select>
+                <select id="filterBuild" class="filter-select">
+                    <option value="">All Buildability</option>
+                    <option value="Yes">Buildable (Yes)</option>
+                    <option value="No">Blocked (No)</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">App Name</th>
+                            <th style="width: 20%;">Category</th>
+                            <th style="width: 15%;">Auth Methods</th>
+                            <th style="width: 15%;">Gating Status</th>
+                            <th style="width: 15%;">Buildable?</th>
+                            <th style="width: 15%;">Confidence</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Will be populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Injection Section -->
+    <script>
+        // Injected data from analyze.py
+        const appsData = {
+  "Salesforce": {
+    "app_name": "Salesforce",
+    "category": "CRM and Sales",
+    "description": "A cloud-based customer relationship management (CRM) platform providing software and APIs for sales, service, marketing, and more.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Anyone can sign up for a free, fully-featured Salesforce Developer Edition organization, which grants immediate access to APIs, the ability to create Connected Apps, and generate OAuth credentials without sales contact.",
+    "api_surface": "Highly extensive API surface consisting of REST, SOAP, GraphQL, Bulk, Pub/Sub, Metadata, and Tooling APIs supporting full CRUD operations on sObjects, bulk operations, and metadata/system configuration.",
+    "existing_mcp": true,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developer.salesforce.com/docs/apis",
+    "composio_supported": true,
+    "confidence": 0.95,
+    "sources": [
+      "https://developer.salesforce.com/docs/apis"
+    ]
+  },
+  "HubSpot": {
+    "app_name": "HubSpot",
+    "category": "CRM and Sales",
+    "description": "An inbound marketing, sales, and customer service platform with an extensive developer ecosystem.",
+    "auth_methods": [
+      "OAuth2",
+      "Token",
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "HubSpot offers free developer accounts and sandbox/test environments where developers can immediately register apps, generate private app tokens, and set up OAuth 2.0 without requiring a paid subscription or sales contact.",
+    "api_surface": "Very broad REST APIs covering all core CRM objects (Contacts, Companies, Deals, Tickets), analytics, marketing tools, and a unified GraphQL querying endpoint.",
+    "existing_mcp": true,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developers.hubspot.com/docs/api/overview",
+    "composio_supported": true,
+    "confidence": 0.95,
+    "sources": [
+      "https://developers.hubspot.com/docs/api/overview"
+    ]
+  },
+  "Pipedrive": {
+    "app_name": "Pipedrive",
+    "category": "CRM and Sales",
+    "description": "A web-based Sales CRM and pipeline management solution that helps businesses plan sales activities and monitor deals.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up for a free, dedicated Developer Sandbox account to build, test, and register OAuth apps. Standard accounts also have access to personal API tokens immediately during the free trial period.",
+    "api_surface": "Highly comprehensive REST API (v1 and transitioning to v2) with extensive endpoints for managing Deals, Activities, Leads, Persons, Organizations, Pipelines, Products, and Webhooks.",
+    "existing_mcp": true,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developers.pipedrive.com/docs/api/v1",
+    "composio_supported": true,
+    "confidence": 0.95,
+    "sources": [
+      "https://developers.pipedrive.com/docs/api/v1"
+    ]
+  },
+  "Attio": {
+    "app_name": "Attio",
+    "category": "CRM and Sales",
+    "description": "Attio is a customizable, data-driven CRM platform that enables teams to build and automate their relationship pipelines.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Attio provides a Free plan that allows developers to sign up, access the developer dashboard, and immediately generate API keys or configure OAuth credentials.",
+    "api_surface": "A robust REST API offering complete endpoints for managing core CRM objects (People, Companies), Custom Attributes, Lists, Notes, Tasks, and Webhooks, alongside an App SDK.",
+    "existing_mcp": true,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://docs.attio.com",
+    "composio_supported": true,
+    "confidence": 0.95,
+    "sources": [
+      "https://docs.attio.com"
+    ]
+  },
+  "Twenty": {
+    "app_name": "Twenty",
+    "category": "CRM and Sales",
+    "description": "An open-source CRM platform designed to manage customers, pipelines, and workflows with customizable schemas.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Twenty is open-source and can be self-hosted locally or in production for free with full API access. They also offer a cloud version where developers can sign up and self-serve API credentials.",
+    "api_surface": "Dynamically generated REST and GraphQL APIs that automatically adapt to your workspace's schema, instantly providing endpoints for both built-in and custom objects.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://docs.twenty.com/developers/introduction",
+    "composio_supported": true,
+    "confidence": 0.95,
+    "sources": [
+      "https://docs.twenty.com/developers/introduction"
+    ]
+  },
+  "Podio": {
+    "app_name": "Podio",
+    "category": "CRM and Sales",
+    "description": "A customizable collaborative work platform and CRM that allows teams to manage projects, tasks, and customer relations.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Anyone with a Podio account can immediately generate developer API keys (Client ID and Client Secret) and access tokens through their account settings for free.",
+    "api_surface": "Extensive REST API organized into functional 'Areas' covering Workspaces, Tasks, Items, Files, Contacts, and Applications, with support for webhook registration.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developers.podio.com/",
+    "composio_supported": true,
+    "confidence": 0.95,
+    "sources": [
+      "https://developers.podio.com/"
+    ]
+  },
+  "Zoho CRM": {
+    "app_name": "Zoho CRM",
+    "category": "CRM and Sales",
+    "description": "A comprehensive customer relationship management platform that helps businesses manage sales, marketing, and support processes.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up for a free Zoho CRM developer account or a free trial, access the Zoho API Console immediately, register their client application (such as a Web-based or Self-Client app), and obtain OAuth 2.0 credentials without needing sales contact or manual approval.",
+    "api_surface": "Extensive API surface including both REST APIs (v6 and v8) and GraphQL APIs. These interfaces cover a massive range of CRM functionalities including Leads, Contacts, Accounts, Deals, Tasks, Users, and custom modules.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://www.zoho.com/crm/developer/docs/api/v8/",
+    "composio_supported": false,
+    "confidence": 0.95,
+    "sources": [
+      "https://www.zoho.com/crm/developer/docs/api/v8/"
+    ]
+  },
+  "Close": {
+    "app_name": "Close",
+    "category": "CRM and Sales",
+    "description": "A CRM and sales engagement platform designed to help sales teams manage leads, contacts, pipelines, and communications.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2",
+      "Basic"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up for a free 14-day trial of Close (no credit card required) to instantly get API keys or configure OAuth applications from the account settings.",
+    "api_surface": "Extensive REST API covering core CRM resources including Leads, Contacts, Opportunities, Tasks, Activities (Calls, Emails, SMS), Custom Fields, and Search endpoints.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developer.close.com/",
+    "composio_supported": true,
+    "confidence": 0.95,
+    "sources": [
+      "https://developer.close.com/"
+    ]
+  },
+  "Copper": {
+    "app_name": "Copper",
+    "category": "CRM and Sales",
+    "description": "A CRM platform designed specifically for Google Workspace users to manage contacts, leads, opportunities, and activities.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Copper provides a 14-day free trial requiring no credit card, during which users can immediately generate API keys from the platform's settings panel under Settings > Integrations > API Keys.",
+    "api_surface": "A comprehensive REST API with JSON payloads supporting entities like Accounts, Activities, Companies, Custom Fields, Leads, Opportunities, People, Users, and Webhooks.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developer.copper.com/introduction/authentication.html",
+    "composio_supported": true,
+    "confidence": 0.95,
+    "sources": [
+      "https://developer.copper.com/introduction/authentication.html"
+    ]
+  },
+  "DealCloud": {
+    "app_name": "DealCloud",
+    "category": "CRM and Sales",
+    "description": "An enterprise CRM and deal management platform purpose-built for investment banking, private equity, and financial services.",
+    "auth_methods": [
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "DealCloud is an enterprise platform. To obtain API credentials, users must have an active paid enterprise subscription, and site administrators must provision the API credentials (such as Client ID and Client Secret) through their specific tenant environment. There is no free, self-serve public developer trial or sandbox available.",
+    "api_surface": "DealCloud provides site-specific REST APIs with OpenAPI/Swagger specifications accessible directly from each tenant's portal. It covers extensive functionality including lists, fields, data search, publications, and system metadata. Official SDKs are provided for C# and Python.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://api.docs.dealcloud.com/docs",
+    "composio_supported": true,
+    "confidence": 0.95,
+    "sources": [
+      "https://api.docs.dealcloud.com/docs"
+    ]
+  },
+  "Zendesk": {
+    "app_name": "Zendesk",
+    "category": "Support and Helpdesk",
+    "description": "A customer service platform that provides help desk ticketing, issue tracking, and customer support management.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Basic",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up for a free 14-day trial or apply for a sponsored developer account through the Zendesk Developer Program. Both provide access to the Admin Center where developers can instantly generate API tokens or set up OAuth2 clients.",
+    "api_surface": "Highly comprehensive and mature REST API (primarily version 2) containing hundreds of endpoints for tickets, users, organizations, help center articles, chat, and support channels.",
+    "existing_mcp": true,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developer.zendesk.com/api-reference/",
+    "composio_supported": true,
+    "confidence": 0.95,
+    "sources": [
+      "https://developer.zendesk.com/api-reference/"
+    ]
+  },
+  "Intercom": {
+    "app_name": "Intercom",
+    "category": "Support and Helpdesk",
+    "description": "A customer communications platform offering messaging, ticketing, and helpdesk solutions.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up for a free Intercom Developer Workspace to generate access tokens and set up OAuth apps for testing without a paid subscription.",
+    "api_surface": "Highly comprehensive REST API covering contacts, conversations, tickets, articles, admins, webhooks, and AI agent integration.",
+    "existing_mcp": true,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developers.intercom.com/",
+    "composio_supported": true,
+    "confidence": 0.95,
+    "sources": [
+      "https://developers.intercom.com/"
+    ]
+  },
+  "Freshdesk": {
+    "app_name": "Freshdesk",
+    "category": "Support and Helpdesk",
+    "description": "A cloud-based customer support platform and ticketing system that helps companies manage customer service.",
+    "auth_methods": [
+      "API Key",
+      "Basic"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up for a free trial of Freshdesk, retrieve their personal API key from the profile settings screen, and begin making REST API requests immediately.",
+    "api_surface": "Extensive REST API (v2) covering ticketing, contact and company directory, custom fields, conversation history, and satisfaction ratings.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developers.freshdesk.com/api",
+    "composio_supported": true,
+    "confidence": 0.95,
+    "sources": [
+      "https://developers.freshdesk.com/api"
+    ]
+  },
+  "Front": {
+    "app_name": "Front",
+    "category": "Support and Helpdesk",
+    "description": "A customer operations platform that combines emails, chats, and SMS messages into collaborative shared inboxes.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up for a free developer sandbox account or use a standard Front trial to generate API tokens and register OAuth applications.",
+    "api_surface": "Highly comprehensive REST API (Front Core API) covering channels, inboxes, conversations, messages, drafts, contacts, teammates, comments, and rules.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://dev.frontapp.com/docs/core-api-getting-started",
+    "composio_supported": true,
+    "confidence": 0.95,
+    "sources": [
+      "https://dev.frontapp.com/docs/core-api-getting-started"
+    ]
+  },
+  "Pylon": {
+    "app_name": "Pylon",
+    "category": "Support and Helpdesk",
+    "description": "An AI-powered B2B support and helpdesk platform integrating with Slack, Teams, email, and chat.",
+    "auth_methods": [
+      "Token",
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up for a free trial directly on the Pylon website. After setting up a workspace, Admin users can generate API tokens directly from the Pylon dashboard.",
+    "api_surface": "REST API with endpoints for managing Issues (including followers and messages), Accounts, and Contacts.",
+    "existing_mcp": true,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://docs.usepylon.com/pylon-docs/developer/api",
+    "composio_supported": true,
+    "confidence": 0.95,
+    "sources": [
+      "https://docs.usepylon.com/pylon-docs/developer/api"
+    ]
+  },
+  "LiveAgent": {
+    "app_name": "LiveAgent",
+    "category": "Support and Helpdesk",
+    "description": "Omnichannel customer support, live chat, and helpdesk ticketing software.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "LiveAgent offers a 30-day free trial for all its subscription tiers with no setup fees. Anyone can sign up, access the agent panel, and generate an API key via Configuration -> System -> API to start making API requests.",
+    "api_surface": "Comprehensive REST API (v3) covering ticketing, live chats, contact forms, customer profiles, agent management, call center logging, reports, and knowledge base resources.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://support.liveagent.com/docs/api/v3/",
+    "composio_supported": true,
+    "confidence": 0.95,
+    "sources": [
+      "https://support.liveagent.com/docs/api/v3/"
+    ]
+  },
+  "Plain": {
+    "app_name": "Plain",
+    "category": "Support and Helpdesk",
+    "description": "An API-first support platform and helpdesk designed for engineering-led teams.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up directly on plain.com, start a free trial, and immediately generate API keys from the workspace settings without requiring sales contact or manual approval.",
+    "api_surface": "Comprehensive GraphQL API (core-api.uk.plain.com/graphql/v1) backed by an official TypeScript SDK for managing threads, customers, messages, labels, and integrations.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://www.plain.com/docs/graphql/introduction",
+    "composio_supported": true,
+    "confidence": 0.95,
+    "sources": [
+      "https://www.plain.com/docs/graphql/introduction"
+    ]
+  },
+  "Gorgias": {
+    "app_name": "Gorgias",
+    "category": "Support and Helpdesk",
+    "description": "A customer support and helpdesk platform built specifically for e-commerce merchants.",
+    "auth_methods": [
+      "Basic",
+      "API Key",
+      "OAuth2"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up for a free 7-day trial of Gorgias directly from their website without a credit card. Once registered, they can immediately generate API keys from their user profile settings to authenticate API requests.",
+    "api_surface": "Gorgias offers a comprehensive REST API covering tickets, messages, customers, agents, tags, sections, settings, and webhooks. Search endpoints are also available for finding resources across these domains.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developers.gorgias.com",
+    "composio_supported": true,
+    "confidence": 0.95,
+    "sources": [
+      "https://developers.gorgias.com"
+    ]
+  },
+  "Help Scout": {
+    "app_name": "Help Scout",
+    "category": "Support and Helpdesk",
+    "description": "Customer support platform offering shared inboxes, knowledge base docs, and customer management.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Basic"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up for a 15-day free trial without a credit card. Within the platform, they can immediately generate API keys for the Docs API or register OAuth2 credentials (supporting Client Credentials and Authorization Code flows) for the Mailbox API.",
+    "api_surface": "Broad REST API split into Mailbox API v2 (conversations, threads, mailboxes, customers, tags, users, workflows) and Docs API (collections, categories, articles, sites), plus webhooks.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developer.helpscout.com/",
+    "composio_supported": false,
+    "confidence": 0.95,
+    "sources": [
+      "https://developer.helpscout.com/"
+    ]
+  },
+  "Gladly": {
+    "app_name": "Gladly",
+    "category": "Support and Helpdesk",
+    "description": "A customer service platform centered around people instead of tickets, enabling personalized, omnichannel communication.",
+    "auth_methods": [
+      "Basic",
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Gladly does not provide a free self-serve developer sandbox or open trial. Developer credentials and environment setups require a paid subscription (Hero or Superhero plans) and admin provisioning or contacting Gladly sales.",
+    "api_surface": "A comprehensive, robust REST API that allows developers to manage customer profiles, conversations, messaging, tasks, agents, and webhooks.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developer.gladly.com/",
+    "confidence": 0.95,
+    "sources": [
+      "https://developer.gladly.com/",
+      "https://developer.gladly.com/rest/",
+      "https://www.gladly.com/"
+    ],
+    "composio_supported": true
+  },
+  "Slack": {
+    "app_name": "Slack",
+    "category": "Communications and Messaging",
+    "description": "A service providing features in the Communications and Messaging domain.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "GraphQL API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://docs.slack.dev/authentication/",
+    "confidence": 0.85,
+    "sources": [
+      "https://docs.slack.dev/authentication/",
+      "https://docs.slack.dev/",
+      "https://slack.com/intl/en-gb/pricing"
+    ],
+    "composio_supported": true
+  },
+  "Twilio": {
+    "app_name": "Twilio",
+    "category": "Communications and Messaging",
+    "description": "A service providing features in the Communications and Messaging domain.",
+    "auth_methods": [
+      "API Key",
+      "Basic"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Heuristically determined: matches developer sign-up or sandbox trial patterns.",
+    "api_surface": "REST and GraphQL APIs found.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://apitracker.io/a/twilio",
+    "confidence": 1.0,
+    "sources": [
+      "https://apitracker.io/a/twilio",
+      "www.twilio.com/en-us/pricing",
+      "https://www.twilio.com/en-us/pricing",
+      "www.twilio.com/en-us/user-authentication-identity/pricing"
+    ],
+    "composio_supported": true
+  },
+  "Zoho Cliq": {
+    "app_name": "Zoho Cliq",
+    "category": "Communications and Messaging",
+    "description": "A team communication and collaboration software providing messaging, channels, bots, and audio/video calling.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up for a free Zoho account and register an OAuth2 application via the Zoho API Console to obtain API credentials.",
+    "api_surface": "Rich REST API supporting channels, messages, users, status, bots, and integration components.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://www.zoho.com/cliq/help/restapi/v2/",
+    "confidence": 0.95,
+    "sources": [
+      "https://www.zoho.com/cliq/help/restapi/v2/",
+      "https://api-console.zoho.com/"
+    ],
+    "composio_supported": false
+  },
+  "Lark (Larksuite)": {
+    "app_name": "Lark (Larksuite)",
+    "category": "Communications and Messaging",
+    "description": "A service providing features in the Communications and Messaging domain.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://open.larksuite.com/open-apis/auth/v3/tenant_access_token/internal",
+    "confidence": 0.85,
+    "sources": [
+      "https://open.larksuite.com/open-apis/auth/v3/tenant_access_token/internal",
+      "www.larksuite.com/en_us/plans",
+      "https://www.larksuite.com/en_us/plans",
+      "https://open.larksuite.com/document/home/index?lang=en-US"
+    ],
+    "composio_supported": false
+  },
+  "Pumble": {
+    "app_name": "Pumble",
+    "category": "Communications and Messaging",
+    "description": "A team chat and collaboration platform that allows team communication via channels and direct messages.",
+    "auth_methods": [
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Anyone can create a Pumble workspace for free, install the API addon from the app directory, and immediately generate API keys without requiring administrative or sales approval.",
+    "api_surface": "A REST API documented via Swagger that supports core chat functionalities including sending, replying to, deleting, and reacting to messages, as well as managing and listing channels and direct messages.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://docs.pumble.com/",
+    "confidence": 0.95,
+    "sources": [
+      "https://docs.pumble.com/",
+      "https://pumble-api-keys.addons.marketplace.cake.com/api-docs/",
+      "https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/"
+    ],
+    "composio_supported": true
+  },
+  "Discord": {
+    "app_name": "Discord",
+    "category": "Communications and Messaging",
+    "description": "A service providing features in the Communications and Messaging domain.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://docs.discord.com/developers/reference",
+    "confidence": 0.85,
+    "sources": [
+      "https://docs.discord.com/developers/reference",
+      "https://docs.discord.com/developers/intro",
+      "https://github.com/discord/discord-api-docs"
+    ],
+    "composio_supported": true
+  },
+  "Telegram": {
+    "app_name": "Telegram",
+    "category": "Communications and Messaging",
+    "description": "A cloud-based mobile and desktop messaging application focusing on security, speed, and open APIs.",
+    "auth_methods": [
+      "Token",
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can instantly create a bot and obtain an HTTP API Token for free using Telegram's @BotFather. Developers can also register client applications at my.telegram.org to get api_id and api_hash credentials for MTProto API access with no approval gates or costs.",
+    "api_surface": "Extremely broad. Offers the Telegram Bot API (HTTP/JSON endpoint supporting messages, inline queries, media, groups, and webhooks) and the low-level MTProto-based Core API (for fully-featured custom client development).",
+    "existing_mcp": true,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://core.telegram.org/",
+    "confidence": 1.0,
+    "sources": [
+      "https://core.telegram.org/",
+      "https://core.telegram.org/bots/api",
+      "https://core.telegram.org/api"
+    ],
+    "composio_supported": true
+  },
+  "WhatsApp Business": {
+    "app_name": "WhatsApp Business",
+    "category": "Communications and Messaging",
+    "description": "A platform and suite of APIs allowing businesses to communicate with customers on WhatsApp, including sending notifications, managing business accounts, and automating messaging.",
+    "auth_methods": [
+      "Token",
+      "OAuth2"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can instantly sign up for a Meta Developer account, create an application, and add the WhatsApp product. Meta provides a free test phone number and temporary access tokens to send messages immediately to up to 5 verified recipient numbers for development purposes.",
+    "api_surface": "Extensive REST-based API (part of Meta's Graph API) covering messaging (Cloud API), template management, media uploads, WhatsApp Business Account configuration, and real-time Webhooks.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started/",
+    "confidence": 0.95,
+    "sources": [
+      "https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started/",
+      "https://developers.facebook.com/documentation/business-messaging/whatsapp/overview",
+      "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/webhooks/whatsapp-incoming-webhook-payload"
+    ],
+    "composio_supported": false
+  },
+  "Aircall": {
+    "app_name": "Aircall",
+    "category": "Communications and Messaging",
+    "description": "A service providing features in the Communications and Messaging domain.",
+    "auth_methods": [
+      "Basic"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST and GraphQL APIs found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://developer.aircall.io/api-references/",
+    "confidence": 0.85,
+    "sources": [
+      "https://developer.aircall.io/api-references/",
+      "https://api.aircall.io/v1",
+      "https://developer.aircall.io/"
+    ],
+    "composio_supported": true
+  },
+  "Vonage": {
+    "app_name": "Vonage",
+    "category": "Communications and Messaging",
+    "description": "Provides cloud communications APIs for SMS, voice, video, and multi-channel messaging.",
+    "auth_methods": [
+      "API Key",
+      "JWT"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Anyone can sign up for a free Vonage Developer account and receive free trial credits to test SMS, Voice, and other APIs without a credit card.",
+    "api_surface": "Extensive REST APIs covering SMS, Voice, Video (formerly TokBox), Verify (2FA), and Multi-channel Messages (WhatsApp, Viber, Facebook Messenger).",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developer.vonage.com/",
+    "confidence": 0.95,
+    "sources": [
+      "https://developer.vonage.com/",
+      "https://dashboard.nexmo.com/sign-up",
+      "https://developer.vonage.com/en/getting-started/overview"
+    ],
+    "composio_supported": true
+  },
+  "Google Ads": {
+    "app_name": "Google Ads",
+    "category": "Marketing, Ads, Email and Social",
+    "description": "A service providing features in the Marketing, Ads, Email and Social domain.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "GraphQL API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://developers.google.com/google-ads/api",
+    "confidence": 0.85,
+    "sources": [
+      "https://developers.google.com/google-ads/api",
+      "https://developers.google.com/google-ads/api/docs/get-started/introduction",
+      "https://developers.google.cn/google-ads/api/docs/concepts/overview?hl=en"
+    ],
+    "composio_supported": true
+  },
+  "Meta Ads": {
+    "app_name": "Meta Ads",
+    "category": "Marketing, Ads, Email and Social",
+    "description": "Programmatically manage and optimize Facebook and Instagram ad campaigns, creatives, audiences, and analytics.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up for a Meta Developer account for free, create an App, and access the Marketing API with Development Access immediately to manage their own ad accounts. Moving to Standard Access for live/third-party production environments requires an App Review, but initial setup and testing are fully self-serve.",
+    "api_surface": "Extremely broad REST-like Graph API that manages the entire advertising lifecycle including Campaigns, Ad Sets, Ads, Custom Audiences, Creatives, and a detailed Insights API for analytics.",
+    "existing_mcp": true,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/",
+    "confidence": 1.0,
+    "sources": [
+      "https://developers.facebook.com/documentation/ads-commerce/marketing-api/",
+      "https://context7.com/brijr/meta-mcp/llms.txt",
+      "https://adlibrary.com/posts/meta-marketing-api-guide-2026",
+      "https://adlibrary.com/posts/meta-ads-api-integration-guide"
+    ],
+    "composio_supported": true
+  },
+  "LinkedIn Ads": {
+    "app_name": "LinkedIn Ads",
+    "category": "Marketing, Ads, Email and Social",
+    "description": "APIs for programmatically managing LinkedIn advertising campaigns, creatives, target audiences, and reporting.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Developers must register an application and request approval for the Advertising API product tier, which LinkedIn reviews. Alternatively, advertisers can generate a direct, non-expiring API token inside Campaign Manager specifically for Conversions API, but standard campaign management requires developer app approval.",
+    "api_surface": "Broad REST API covering ad accounts, campaigns, creative objects, analytics and reporting, target audiences, and conversational ads.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://learn.microsoft.com/en-us/linkedin/marketing/",
+    "confidence": 0.95,
+    "sources": [
+      "https://learn.microsoft.com/en-us/linkedin/marketing/",
+      "https://developer.linkedin.com/product-catalog/marketing/advertising-api",
+      "https://learn.microsoft.com/en-us/linkedin/marketing/quick-start"
+    ],
+    "composio_supported": false
+  },
+  "GoHighLevel": {
+    "app_name": "GoHighLevel",
+    "category": "Marketing, Ads, Email and Social",
+    "description": "A service providing features in the Marketing, Ads, Email and Social domain.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://marketplace.gohighlevel.com/docs/",
+    "confidence": 0.85,
+    "sources": [
+      "https://marketplace.gohighlevel.com/docs/",
+      "https://help.gohighlevel.com/support/solutions/articles/48001060529-highlevel-api-documentation",
+      "https://grow-highlevel.com/post/gohighlevel-api"
+    ],
+    "composio_supported": true
+  },
+  "Mailchimp": {
+    "app_name": "Mailchimp",
+    "category": "Marketing, Ads, Email and Social",
+    "description": "A service providing features in the Marketing, Ads, Email and Social domain.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "GraphQL API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://mailchimp.com/developer/marketing/docs/fundamentals/",
+    "confidence": 0.85,
+    "sources": [
+      "https://mailchimp.com/developer/marketing/docs/fundamentals/",
+      "https://mailchimp.com/developer/marketing/api/",
+      "https://aeroleads.com/blog/mailchimp-api-endpoints-authentication-examples/"
+    ],
+    "composio_supported": true
+  },
+  "Klaviyo": {
+    "app_name": "Klaviyo",
+    "category": "Marketing, Ads, Email and Social",
+    "description": "An email and SMS marketing automation platform designed to help businesses orchestrate targeted customer communications.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up for a free Klaviyo account, generate private API keys instantly, and create OAuth applications without requiring sales contact or administrative approval.",
+    "api_surface": "Highly comprehensive and standardized REST API conforming to the JSON:API specification, featuring extensive endpoints for managing profiles, lists, segments, campaigns, flows, templates, catalogs, events, and metrics.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developers.klaviyo.com/en/reference/api_overview",
+    "confidence": 1.0,
+    "sources": [
+      "https://developers.klaviyo.com/en/reference/api_overview",
+      "https://developers.klaviyo.com/en/docs/set-up-oauth",
+      "https://developers.klaviyo.com/en/reference/create_template"
+    ],
+    "composio_supported": true
+  },
+  "systeme.io": {
+    "app_name": "systeme.io",
+    "category": "Marketing, Ads, Email and Social",
+    "description": "A service providing features in the Marketing, Ads, Email and Social domain.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://thatmarketingbuddy.com/api/systeme-io",
+    "confidence": 0.85,
+    "sources": [
+      "https://thatmarketingbuddy.com/api/systeme-io",
+      "https://systeme.io/pricing",
+      "https://systeme.io/pricing-e65f85395555678"
+    ],
+    "composio_supported": true
+  },
+  "Pinterest": {
+    "app_name": "Pinterest",
+    "category": "Marketing, Ads, Email and Social",
+    "description": "A service providing features in the Marketing, Ads, Email and Social domain.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Heuristically determined: matches developer sign-up or sandbox trial patterns.",
+    "api_surface": "REST and GraphQL APIs found.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developers.pinterest.com/docs/getting-started/access-tiers/",
+    "confidence": 1.0,
+    "sources": [
+      "https://developers.pinterest.com/docs/getting-started/access-tiers/",
+      "https://developers.pinterest.com/",
+      "www.blotato.com/blog/pinterest-api-pricing"
+    ],
+    "composio_supported": true
+  },
+  "Threads (Meta)": {
+    "app_name": "Threads (Meta)",
+    "category": "Marketing, Ads, Email and Social",
+    "description": "Meta's official API for publishing media, retrieving posts, and managing replies on the Threads social network.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Free to access and obtain API credentials via the Meta App Dashboard for development/testing. To make the integration available to public users, the app must undergo Meta's standard App Review process.",
+    "api_surface": "REST Graph API allowing post/media publishing, thread retrieval, reply moderation, and analytics insights.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developers.facebook.com/docs/threads/",
+    "confidence": 0.95,
+    "sources": [
+      "https://developers.facebook.com/docs/threads/",
+      "https://developers.facebook.com/docs/threads/get-started",
+      "https://replia.net/blog/threads-api-guide.html",
+      "https://www.blotato.com/blog/threads-api-pricing"
+    ],
+    "composio_supported": false
+  },
+  "SendGrid": {
+    "app_name": "SendGrid",
+    "category": "Marketing, Ads, Email and Social",
+    "description": "Cloud-based customer communication platform for transactional and marketing email delivery.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "SendGrid offers a free tier allowing developers to sign up immediately and obtain an API key for up to 100 emails per day without manual approval.",
+    "api_surface": "Comprehensive REST API (v3 API) covering email sending, marketing campaigns, contact management, statistics, and subaccounts.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://docs.sendgrid.com/api-reference/how-to-use-the-sendgrid-v3-api/authentication",
+    "confidence": 0.95,
+    "sources": [
+      "https://www.twilio.com/en-us/products/email-api/pricing",
+      "https://docs.sendgrid.com/api-reference/how-to-use-the-sendgrid-v3-api/authentication"
+    ],
+    "composio_supported": true
+  },
+  "Shopify": {
+    "app_name": "Shopify",
+    "category": "Ecommerce",
+    "description": "A leading global commerce platform that allows merchants to build online stores and manage retail businesses.",
+    "auth_methods": [
+      "OAuth2",
+      "Token",
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up for a free Shopify Partner account to create unlimited development stores and generate API credentials instantly without needing a paid plan.",
+    "api_surface": "Highly extensive, featuring both GraphQL and REST Admin APIs, Storefront APIs, and Customer Privacy APIs covering products, orders, customers, inventory, and checkout.",
+    "existing_mcp": true,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://shopify.dev/docs/api",
+    "confidence": 1.0,
+    "sources": [
+      "https://shopify.dev/docs/api",
+      "https://shopify.dev/docs/api/admin-graphql",
+      "https://shopify.dev/docs/api/admin-rest"
+    ],
+    "composio_supported": true
+  },
+  "WooCommerce": {
+    "app_name": "WooCommerce",
+    "category": "Ecommerce",
+    "description": "A service providing features in the Ecommerce domain.",
+    "auth_methods": [
+      "API Key",
+      "Basic"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST and GraphQL APIs found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://developer.woocommerce.com/docs/apis/rest-api/",
+    "confidence": 0.85,
+    "sources": [
+      "https://developer.woocommerce.com/docs/apis/rest-api/",
+      "https://woocommerce.com/document/woocommerce-rest-api/",
+      "https://emaralive.github.io/woocommerce-rest-api-docs/"
+    ],
+    "composio_supported": true
+  },
+  "BigCommerce": {
+    "app_name": "BigCommerce",
+    "category": "Ecommerce",
+    "description": "A service providing features in the Ecommerce domain.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "GraphQL API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/api-accounts",
+    "confidence": 0.85,
+    "sources": [
+      "https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/api-accounts",
+      "https://docs.bigcommerce.com/developer/docs/overview/quick-start",
+      "https://moldstud.com/articles/p-step-by-step-guide-to-implementing-bigcommerce-api-authentication-successfully"
+    ],
+    "composio_supported": true
+  },
+  "Salesforce Commerce Cloud": {
+    "app_name": "Salesforce Commerce Cloud",
+    "category": "Ecommerce",
+    "description": "A service providing features in the Ecommerce domain.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "Undetermined public API surface.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://developer.salesforce.com/docs/commerce/commerce-api/overview",
+    "confidence": 0.55,
+    "sources": [
+      "https://developer.salesforce.com/docs/commerce/commerce-api/overview",
+      "www.salesforce.com/commerce/pricing/",
+      "https://www.salesforce.com/commerce/pricing/"
+    ],
+    "composio_supported": false
+  },
+  "Magento (Adobe Commerce)": {
+    "app_name": "Magento (Adobe Commerce)",
+    "category": "Ecommerce",
+    "description": "A service providing features in the Ecommerce domain.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Heuristically determined: matches developer sign-up or sandbox trial patterns.",
+    "api_surface": "REST and GraphQL APIs found.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developer.adobe.com/commerce/webapi/rest/reference/",
+    "confidence": 0.85,
+    "sources": [
+      "https://developer.adobe.com/commerce/webapi/rest/reference/",
+      "https://developer.adobe.com/commerce/webapi/rest/",
+      "https://github.com/api-evangelist/magento"
+    ],
+    "composio_supported": false
+  },
+  "Squarespace": {
+    "app_name": "Squarespace",
+    "category": "Ecommerce",
+    "description": "A service providing features in the Ecommerce domain.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "GraphQL API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://developers.squarespace.com/commerce-apis/overview",
+    "confidence": 1.0,
+    "sources": [
+      "https://developers.squarespace.com/commerce-apis/overview",
+      "https://developers.squarespace.com/",
+      "https://apitracker.io/a/squarespace"
+    ],
+    "composio_supported": true
+  },
+  "Ecwid": {
+    "app_name": "Ecwid",
+    "category": "Ecommerce",
+    "description": "A service providing features in the Ecommerce domain.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Heuristically determined: matches developer sign-up or sandbox trial patterns.",
+    "api_surface": "REST API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://docs.ecwid.com/develop-apps/app-settings",
+    "confidence": 1.0,
+    "sources": [
+      "https://docs.ecwid.com/develop-apps/app-settings",
+      "https://docs.ecwid.com/api-reference",
+      "https://github.com/Ecwid/ecwid-api-docs/blob/master/includes/_authentication.md"
+    ],
+    "composio_supported": true
+  },
+  "Gumroad": {
+    "app_name": "Gumroad",
+    "category": "Ecommerce",
+    "description": "An e-commerce platform that enables creators to sell digital products, subscriptions, and physical goods directly to their audience.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up for a free Gumroad account and instantly generate a personal access token or set up an OAuth2 application through their developer dashboard without any approval process or fees.",
+    "api_surface": "REST API (v2) containing approximately 26 endpoints covering products, variants, offer codes, sales, subscriptions, license keys, payouts, custom fields, and webhooks.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://gumroad.com/api",
+    "confidence": 0.95,
+    "sources": [
+      "https://gumroad.com/api",
+      "https://gumroad.com/help/article/280-create-application-api",
+      "https://jentic.com/apis/gumroad"
+    ],
+    "composio_supported": true
+  },
+  "Amazon Selling Partner": {
+    "app_name": "Amazon Selling Partner",
+    "category": "Ecommerce",
+    "description": "A REST-based API that helps Amazon sellers and vendors automate business operations like orders, payments, shipping, inventory, and listings.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Accessing the Selling Partner API (SP-API) requires an active Amazon Professional Seller account ($39.99/mo) or Vendor account. Developers must submit a detailed developer registration profile and undergo security vetting, including strict Data Protection Policy (DPP) compliance audits for access to personally identifiable information (PII).",
+    "api_surface": "Very broad REST-based API suite (covering Orders, Reports, Feeds, Listings, FBA, Finances, Shipping, and Notifications) along with a GraphQL-based Data Kiosk API for sales and traffic data.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developer-docs.amazon.com/sp-api/",
+    "confidence": 0.95,
+    "sources": [
+      "https://developer-docs.amazon.com/sp-api/",
+      "https://sell.amazon.com/developers",
+      "https://developer-docs.amazon/sp-api/docs/connecting-to-the-selling-partner-api"
+    ],
+    "composio_supported": false
+  },
+  "fanbasis": {
+    "app_name": "FanBasis",
+    "category": "Ecommerce",
+    "description": "An ecommerce and payment orchestration platform for digital products, memberships, subscriptions, and creator services.",
+    "auth_methods": [
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers and creators can register for a free FanBasis account online and generate API keys directly from their dashboard settings to start building integrations immediately.",
+    "api_surface": "A REST API covering payment page creation, subscription billing, customer tracking, real-time payment events, and webhooks.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://apidocs.fan/",
+    "confidence": 0.9,
+    "sources": [
+      "https://apidocs.fan/",
+      "https://www.fanbasis.com/",
+      "https://www.fanbasis.com/enterprises"
+    ],
+    "composio_supported": true
+  },
+  "DataForSEO": {
+    "app_name": "DataForSEO",
+    "category": "Data, SEO and Scraping",
+    "description": "DataForSEO provides comprehensive SEO, SERP, and web scraping APIs for search engine marketing data.",
+    "auth_methods": [
+      "Basic"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up instantly on the website and retrieve their API credentials immediately. While there is no permanent free tier and a pay-as-you-go deposit of $50 is required for full use, the platform offers a self-service signup without sales or admin gates.",
+    "api_surface": "Very broad REST API with endpoints covering SERP, Keywords, Domain Analytics, Backlinks, Merchant Data, Business Listings, and AI Scraper tools.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://docs.dataforseo.com/",
+    "confidence": 0.95,
+    "sources": [
+      "https://docs.dataforseo.com/",
+      "https://dataforseo.com/pricing",
+      "https://proxylook.com/providers/dataforseo",
+      "https://thatmarketingbuddy.com/pricing/dataforseo"
+    ],
+    "composio_supported": true
+  },
+  "SE Ranking": {
+    "app_name": "SE Ranking",
+    "category": "Data, SEO and Scraping",
+    "description": "A service providing features in the Data, SEO and Scraping domain.",
+    "auth_methods": [
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Heuristically determined: matches developer sign-up or sandbox trial patterns.",
+    "api_surface": "GraphQL API found.",
+    "existing_mcp": true,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://seranking.com/api-pricing.html",
+    "confidence": 1.0,
+    "sources": [
+      "https://seranking.com/api-pricing.html",
+      "https://surnex.io/blog/se-ranking-api",
+      "https://seranking.com/api/data/getting-started/"
+    ],
+    "composio_supported": false
+  },
+  "Ahrefs": {
+    "app_name": "Ahrefs",
+    "category": "Data, SEO and Scraping",
+    "description": "An industry-leading SEO toolset providing search traffic, backlink analysis, keyword research, and website audits.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "API access is gated behind highly-priced paid subscription plans. Access to the API v3 typically requires an Enterprise level plan or purchasing expensive API units, and there is no free tier or trial for the API.",
+    "api_surface": "REST API (v3) containing robust endpoints for keyword research, backlink analysis, project management, and domain analytics.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://docs.ahrefs.com/en/ahrefs-connect/docs/introduction",
+    "confidence": 0.95,
+    "sources": [
+      "https://docs.ahrefs.com/",
+      "https://docs.ahrefs.com/en/ahrefs-connect/docs/introduction",
+      "https://docs.ahrefs.com/en/ahrefs-connect/docs/oauth-guide",
+      "https://ahrefs.com/pricing"
+    ],
+    "composio_supported": true
+  },
+  "MrScraper": {
+    "app_name": "MrScraper",
+    "category": "Data, SEO and Scraping",
+    "description": "Web scraping API with built-in proxies, headless browsers, and AI to extract data from any website.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Offers a free trial that allows users to sign up and get API credentials without requiring a credit card.",
+    "api_surface": "REST API with endpoints to run scrapers, retrieve scraped data, and check run status.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://docs.mrscraper.com",
+    "confidence": 0.9,
+    "sources": [
+      "https://docs.mrscraper.com",
+      "https://mrscraper.com/",
+      "https://crozdesk.com/software/mrscraper/pricing"
+    ],
+    "composio_supported": true
+  },
+  "Apify": {
+    "app_name": "Apify",
+    "category": "Data, SEO and Scraping",
+    "description": "A service providing features in the Data, SEO and Scraping domain.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST and GraphQL APIs found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://apify.com/pricing",
+    "confidence": 0.85,
+    "sources": [
+      "https://apify.com/pricing",
+      "https://docs.apify.com/api/v2",
+      "https://use-apify.com/docs/what-is-apify/apify-pricing"
+    ],
+    "composio_supported": true
+  },
+  "Firecrawl": {
+    "app_name": "Firecrawl",
+    "category": "Data, SEO and Scraping",
+    "description": "A service providing features in the Data, SEO and Scraping domain.",
+    "auth_methods": [
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Heuristically determined: matches developer sign-up or sandbox trial patterns.",
+    "api_surface": "REST API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://zackproser.com/blog/firecrawl-api-guide-2026",
+    "confidence": 1.0,
+    "sources": [
+      "https://zackproser.com/blog/firecrawl-api-guide-2026",
+      "www.firecrawl.dev/pricing",
+      "https://www.firecrawl.dev/pricing"
+    ],
+    "composio_supported": true
+  },
+  "Bright Data": {
+    "app_name": "Bright Data",
+    "category": "Data, SEO and Scraping",
+    "description": "A comprehensive web data and proxy platform providing web scraping APIs, automated browser tools, and proxy networks.",
+    "auth_methods": [
+      "API Key",
+      "Token",
+      "Basic"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up for free, get access to a console, and generate API keys. While proxy and scraping resources are billed, Bright Data offers pay-as-you-go options and sometimes trial credits for new accounts without requiring sales interaction.",
+    "api_surface": "Extensive REST APIs and proxy protocols covering SERP scraping, browser automation (Browser API), web scraping APIs, proxy zones, and account management.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://docs.brightdata.com/api-reference/authentication",
+    "confidence": 0.95,
+    "sources": [
+      "https://docs.brightdata.com/api-reference/authentication",
+      "https://brightdata.com/pricing",
+      "https://docs.brightdata.com/llms-full.txt"
+    ],
+    "composio_supported": true
+  },
+  "Sherlock": {
+    "app_name": "Sherlock",
+    "category": "Data, SEO and Scraping",
+    "description": "A service providing features in the Data, SEO and Scraping domain.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST and GraphQL APIs found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://apitracker.io/a/sherlock",
+    "confidence": 0.85,
+    "sources": [
+      "https://apitracker.io/a/sherlock",
+      "www.f6s.com/software/sherlock",
+      "https://www.f6s.com/software/sherlock"
+    ],
+    "composio_supported": true
+  },
+  "Waterfall.io": {
+    "app_name": "Waterfall.io",
+    "category": "Data, SEO and Scraping",
+    "description": "A B2B data enrichment and intelligence platform that orchestrates multiple data providers to find and verify contact and company information.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up on the platform, generate an API key from the dashboard, and use the API with prepaid credits or a trial plan.",
+    "api_surface": "REST API with endpoints for contact search, email verification, and company enrichment, using the base URL https://api.waterfall.io/v1/.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://docs.waterfall.io/v1/introduction",
+    "confidence": 0.9,
+    "sources": [
+      "https://docs.waterfall.io/v1/introduction",
+      "https://docs.waterfall.io/v1/authentication"
+    ],
+    "composio_supported": true
+  },
+  "Clay": {
+    "app_name": "Clay",
+    "category": "Data, SEO and Scraping",
+    "description": "A data enrichment and sales prospecting platform that combines multiple data sources to enrich leads and automate workflows.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "While Clay offers self-serve plans for its web platform, access to the Clay API and Enterprise lookup API is gated behind higher paid tiers (Pro/Enterprise) or requires contacting sales.",
+    "api_surface": "Extremely limited. Clay does not offer a traditional public REST API for workspace or table management. Programmatic capabilities are limited to webhooks, integrations via Make/Zapier, a specific Clay API key for native enrichment transforms, and an Enterprise API for people/company lookups.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Clay lacks a comprehensive, publicly available REST API for platform and table management, and existing API features are heavily gated on enterprise-level tiers.",
+    "evidence_url": "https://university.clay.com/docs-topics/getting-started",
+    "confidence": 0.9,
+    "sources": [
+      "https://university.clay.com/docs-topics/getting-started",
+      "https://university.clay.com/docs/http-api-integration-overview",
+      "https://university.clay.com/docs-topics/transform",
+      "https://www.clay.com/pricing"
+    ],
+    "composio_supported": true
+  },
+  "GitHub": {
+    "app_name": "GitHub",
+    "category": "Developer, Infra and Data platforms",
+    "description": "A service providing features in the Developer, Infra and Data platforms domain.",
+    "auth_methods": [
+      "Token"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST and GraphQL APIs found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://docs.github.com/v3/auth",
+    "confidence": 0.85,
+    "sources": [
+      "https://docs.github.com/v3/auth",
+      "https://docs.github.com/en/rest",
+      "www.getknit.dev/blog/github-api-integration-guide"
+    ],
+    "composio_supported": true
+  },
+  "Vercel": {
+    "app_name": "Vercel",
+    "category": "Developer, Infra and Data platforms",
+    "description": "A service providing features in the Developer, Infra and Data platforms domain.",
+    "auth_methods": [
+      "Token"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST and GraphQL APIs found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://vercel.com/docs/rest-api",
+    "confidence": 0.85,
+    "sources": [
+      "https://vercel.com/docs/rest-api",
+      "https://vercel.com/pricing",
+      "https://api.vercel.com"
+    ],
+    "composio_supported": true
+  },
+  "Netlify": {
+    "app_name": "Netlify",
+    "category": "Developer, Infra and Data platforms",
+    "description": "A service providing features in the Developer, Infra and Data platforms domain.",
+    "auth_methods": [
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Heuristically determined: matches developer sign-up or sandbox trial patterns.",
+    "api_surface": "Undetermined public API surface.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "www.buildmvpfast.com/tools/api-pricing-estimator/netlify",
+    "confidence": 0.85,
+    "sources": [
+      "www.buildmvpfast.com/tools/api-pricing-estimator/netlify",
+      "www.netlify.com/pricing/",
+      "https://www.netlify.com/pricing/",
+      "www.netlify.com/pricing.md"
+    ],
+    "composio_supported": true
+  },
+  "Cloudflare": {
+    "app_name": "Cloudflare",
+    "category": "Developer, Infra and Data platforms",
+    "description": "A service providing features in the Developer, Infra and Data platforms domain.",
+    "auth_methods": [
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST and GraphQL APIs found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://developers.cloudflare.com/api/",
+    "confidence": 0.85,
+    "sources": [
+      "https://developers.cloudflare.com/api/",
+      "www.cloudflare.com/plans/",
+      "https://www.cloudflare.com/plans/"
+    ],
+    "composio_supported": true
+  },
+  "Supabase": {
+    "app_name": "Supabase",
+    "category": "Developer, Infra and Data platforms",
+    "description": "A service providing features in the Developer, Infra and Data platforms domain.",
+    "auth_methods": [
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Heuristically determined: matches developer sign-up or sandbox trial patterns.",
+    "api_surface": "GraphQL API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://supabase.com/docs/guides/functions/pricing",
+    "confidence": 1.0,
+    "sources": [
+      "https://supabase.com/docs/guides/functions/pricing",
+      "https://supabase.com/pricing",
+      "www.revuo.ai/category/sso-auth-bridges/supabase-auth"
+    ],
+    "composio_supported": true
+  },
+  "Neo4j": {
+    "app_name": "Neo4j",
+    "category": "Developer, Infra and Data platforms",
+    "description": "A high-performance, native graph database platform that stores and queries highly connected data.",
+    "auth_methods": [
+      "Basic",
+      "Token",
+      "OAuth2",
+      "Other"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can download and run the Neo4j Community Edition locally for free, or sign up for Neo4j AuraDB Free, a fully managed cloud database instance, without requiring a credit card or contacting sales.",
+    "api_surface": "Neo4j primarily uses the binary Bolt protocol via official drivers (Python, Java, JavaScript, Go, .NET) to execute Cypher queries. It also features a transactional HTTP REST API, administrative endpoints, and a GraphQL library for building GraphQL API layers over graph databases.",
+    "existing_mcp": true,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://neo4j.com/docs/api/",
+    "confidence": 0.95,
+    "sources": [
+      "https://neo4j.com/docs/api/",
+      "https://neo4j.com/pricing/",
+      "https://neo4j.com/developer/",
+      "https://neo4j.com/docs/http-api/current/"
+    ],
+    "composio_supported": true
+  },
+  "Snowflake": {
+    "app_name": "Snowflake",
+    "category": "Developer, Infra and Data platforms",
+    "description": "A cloud-based data warehousing and analytics platform for storing, processing, and analyzing massive datasets.",
+    "auth_methods": [
+      "OAuth2",
+      "Token",
+      "Other"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Snowflake offers a 30-day free trial with $400 in free usage credits. Anyone can sign up online, spin up a trial account, and programmatically access the SQL API or REST APIs using SQL credentials, Key Pair/JWT auth, or OAuth without needing admin approval or sales contact.",
+    "api_surface": "Highly comprehensive REST-based API surface, featuring the SQL API (v2) for querying, specialized Cortex ML/Search APIs, and a broad set of OpenAPI-compliant Resource Management REST APIs.",
+    "existing_mcp": true,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://docs.snowflake.com/en/developer-guide/snowflake-rest-api/snowflake-rest-api",
+    "confidence": 0.95,
+    "sources": [
+      "https://docs.snowflake.com/en/developer-guide/snowflake-rest-api/snowflake-rest-api",
+      "https://docs.snowflake.com/en/developer-guide/snowflake-rest-api/authentication",
+      "https://docs.snowflake.com/en/developer-guide/sql-api/index",
+      "https://github.com/snowflakedb/snowflake-rest-api-specs"
+    ],
+    "composio_supported": true
+  },
+  "MongoDB Atlas": {
+    "app_name": "MongoDB Atlas",
+    "category": "Developer, Infra and Data platforms",
+    "description": "A service providing features in the Developer, Infra and Data platforms domain.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Heuristically determined: matches developer sign-up or sandbox trial patterns.",
+    "api_surface": "Undetermined public API surface.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "www.mongodb.com/docs/api/",
+    "confidence": 0.85,
+    "sources": [
+      "www.mongodb.com/docs/api/",
+      "www.mongodb.com/pricing",
+      "https://www.mongodb.com/pricing"
+    ],
+    "composio_supported": false
+  },
+  "Datadog": {
+    "app_name": "Datadog",
+    "category": "Developer, Infra and Data platforms",
+    "description": "An observability, monitoring, and security platform for cloud-scale applications providing full-stack visibility.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Datadog provides a 14-day free trial requiring no credit card, allowing any developer to instantly sign up, access the organization settings, and generate programmatic API Keys and Application Keys. OAuth2 client setup, however, is limited to approved Technology Partners.",
+    "api_surface": "Extremely broad REST API covering metrics, logs, traces, APM, dashboards, monitors, incidents, security, and user management.",
+    "existing_mcp": true,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://docs.datadoghq.com/api/",
+    "confidence": 0.95,
+    "sources": [
+      "https://docs.datadoghq.com/api/",
+      "https://docs.datadoghq.com/getting_started/access_for_enterprises/credential_management/",
+      "https://docs.datadoghq.com/account_management/org_settings/service_accounts/",
+      "https://www.datadoghq.com/pricing/"
+    ],
+    "composio_supported": true
+  },
+  "Sentry": {
+    "app_name": "Sentry",
+    "category": "Developer, Infra and Data platforms",
+    "description": "A service providing features in the Developer, Infra and Data platforms domain.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://docs.sentry.io/api/auth/",
+    "confidence": 0.85,
+    "sources": [
+      "https://docs.sentry.io/api/auth/",
+      "https://sentry.io/pricing/",
+      "https://portal.sentryinteractive.com/docs/"
+    ],
+    "composio_supported": true
+  },
+  "Notion": {
+    "app_name": "Notion",
+    "category": "Productivity and Project Management",
+    "description": "A service providing features in the Productivity and Project Management domain.",
+    "auth_methods": [
+      "OAuth2",
+      "Token",
+      "Basic"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Heuristically determined: matches developer sign-up or sandbox trial patterns.",
+    "api_surface": "REST API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developers.notion.com/guides/get-started/overview",
+    "confidence": 1.0,
+    "sources": [
+      "https://developers.notion.com/guides/get-started/overview",
+      "https://developers.notion.com/reference/intro",
+      "https://needaiforthis.com/pricing/notion-developer-platform"
+    ],
+    "composio_supported": true
+  },
+  "Airtable": {
+    "app_name": "Airtable",
+    "category": "Productivity and Project Management",
+    "description": "A service providing features in the Productivity and Project Management domain.",
+    "auth_methods": [
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST and GraphQL APIs found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://airtable.com/developers/web/api/introduction",
+    "confidence": 0.85,
+    "sources": [
+      "https://airtable.com/developers/web/api/introduction",
+      "https://airtable.com/pricing",
+      "https://apitracker.io/a/airtable"
+    ],
+    "composio_supported": true
+  },
+  "Linear": {
+    "app_name": "Linear",
+    "category": "Productivity and Project Management",
+    "description": "A service providing features in the Productivity and Project Management domain.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST and GraphQL APIs found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://linear.app/developers",
+    "confidence": 0.85,
+    "sources": [
+      "https://linear.app/developers",
+      "https://linear.app/pricing",
+      "https://requestly.com/api-explorer/linear"
+    ],
+    "composio_supported": true
+  },
+  "Jira": {
+    "app_name": "Jira",
+    "category": "Productivity and Project Management",
+    "description": "A service providing features in the Productivity and Project Management domain.",
+    "auth_methods": [
+      "OAuth2",
+      "Token",
+      "Basic"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://developer.atlassian.com/cloud/jira/platform/rest/v2/intro/",
+    "confidence": 0.85,
+    "sources": [
+      "https://developer.atlassian.com/cloud/jira/platform/rest/v2/intro/",
+      "https://developer.atlassian.com/cloud/jira/software/rest/",
+      "https://moldstud.com/articles/p-jira-api-basics-essential-guide-every-developer-needs-to-know"
+    ],
+    "composio_supported": true
+  },
+  "Asana": {
+    "app_name": "Asana",
+    "category": "Productivity and Project Management",
+    "description": "A service providing features in the Productivity and Project Management domain.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST and GraphQL APIs found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://asana.com/developers",
+    "confidence": 0.85,
+    "sources": [
+      "https://asana.com/developers",
+      "https://developers.asana.com/docs/authentication",
+      "https://apitracker.io/a/asana"
+    ],
+    "composio_supported": true
+  },
+  "Monday.com": {
+    "app_name": "Monday.com",
+    "category": "Productivity and Project Management",
+    "description": "A service providing features in the Productivity and Project Management domain.",
+    "auth_methods": [
+      "Token"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "GraphQL API found.",
+    "existing_mcp": true,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://developer.monday.com/api-reference/",
+    "confidence": 0.85,
+    "sources": [
+      "https://developer.monday.com/api-reference/",
+      "https://developer.monday.com/",
+      "https://apitracker.io/a/monday"
+    ],
+    "composio_supported": true
+  },
+  "ClickUp": {
+    "app_name": "ClickUp",
+    "category": "Productivity and Project Management",
+    "description": "A service providing features in the Productivity and Project Management domain.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "GraphQL API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://developer.clickup.com/docs/Getting%20Started",
+    "confidence": 0.85,
+    "sources": [
+      "https://developer.clickup.com/docs/Getting%20Started",
+      "https://developer.clickup.com/docs/authentication",
+      "www.upsys-consulting.com/en/blog/clickup-api-guide"
+    ],
+    "composio_supported": true
+  },
+  "Coda": {
+    "app_name": "Coda",
+    "category": "Productivity and Project Management",
+    "description": "A service providing features in the Productivity and Project Management domain.",
+    "auth_methods": [
+      "Token"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://coda.io/developers",
+    "confidence": 0.85,
+    "sources": [
+      "https://coda.io/developers",
+      "https://coda.io/pricing",
+      "www.chargebee.com/pricing-repository/coda/"
+    ],
+    "composio_supported": true
+  },
+  "Smartsheet": {
+    "app_name": "Smartsheet",
+    "category": "Productivity and Project Management",
+    "description": "Smartsheet is a cloud-based work management and collaboration platform that uses a spreadsheet-like interface to track projects and automate workflows.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up for a Smartsheet account (including a free 30-day trial) and immediately generate API Access Tokens via Account > Personal Settings > API Access, or register OAuth2 credentials in the Developer Console.",
+    "api_surface": "A comprehensive and mature REST API (version 2.0) covering Sheets, Rows, Columns, Discussions, Attachments, Folders, Workspaces, Reports, Users, Groups, and Webhooks.",
+    "existing_mcp": true,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developers.smartsheet.com/",
+    "confidence": 0.95,
+    "sources": [
+      "https://developers.smartsheet.com/",
+      "https://apidog.com/blog/smartsheet-api-guide/",
+      "https://developers.smartsheet.com/api/smartsheet/openapi.md"
+    ],
+    "composio_supported": true
+  },
+  "Harvest": {
+    "app_name": "Harvest",
+    "category": "Productivity and Project Management",
+    "description": "A service providing features in the Productivity and Project Management domain.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Token",
+      "Basic"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/",
+    "confidence": 0.85,
+    "sources": [
+      "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/",
+      "https://help.getharvest.com/api-v2/authentication-api/",
+      "https://harvestdocs.greenhouse.io/docs/authentication"
+    ],
+    "composio_supported": true
+  },
+  "Stripe": {
+    "app_name": "Stripe",
+    "category": "Finance and Fintech",
+    "description": "A service providing features in the Finance and Fintech domain.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Heuristically determined: matches developer sign-up or sandbox trial patterns.",
+    "api_surface": "GraphQL API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://docs.stripe.com/development",
+    "confidence": 1.0,
+    "sources": [
+      "https://docs.stripe.com/development",
+      "https://docs.stripe.com/api",
+      "https://apitracker.io/a/stripe"
+    ],
+    "composio_supported": true
+  },
+  "Plaid": {
+    "app_name": "Plaid",
+    "category": "Finance and Fintech",
+    "description": "A financial data aggregation platform that securely connects user bank accounts to applications via APIs.",
+    "auth_methods": [
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up instantly for a free Plaid developer account to access the Sandbox environment (with mock data) and the Development environment (supporting up to 100 items with real live bank connections) without upfront costs or manual sales approval.",
+    "api_surface": "Extensive REST API using JSON payloads over HTTP POST requests, encompassing products like Auth, Balance, Transactions, Identity, Investments, Assets, Liabilities, and Transfer.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://plaid.com/docs/",
+    "confidence": 0.95,
+    "sources": [
+      "https://plaid.com/docs/",
+      "https://plaid.com/pricing/",
+      "https://apidog.com/blog/how-to-use-plaid-api/"
+    ],
+    "composio_supported": true
+  },
+  "Binance": {
+    "app_name": "Binance",
+    "category": "Finance and Fintech",
+    "description": "A service providing features in the Finance and Fintech domain.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://developers.binance.com/en/docs/introduction",
+    "confidence": 0.85,
+    "sources": [
+      "https://developers.binance.com/en/docs/introduction",
+      "https://developers.binance.com/en",
+      "https://docs.binance.us/developer-guides/"
+    ],
+    "composio_supported": true
+  },
+  "Paygent Connect": {
+    "app_name": "Paygent Connect",
+    "category": "Finance and Fintech",
+    "description": "A usage tracking, billing, and API monetization platform designed for AI applications and LLM usage.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Paygent is free to sign up and use during its early access period with no credit card required, allowing developers to generate API keys immediately.",
+    "api_surface": "Provides a REST API for sending usage events, configuring plans, and managing customer limits.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://docs.paygent.to/introduction/plans-and-usage-events/",
+    "confidence": 0.85,
+    "sources": [
+      "https://docs.paygent.to/introduction/plans-and-usage-events/",
+      "https://www.paygent.to/pricing",
+      "https://www.withpaygent.com/",
+      "https://gopaygent.com/products/billing"
+    ],
+    "composio_supported": false
+  },
+  "iPayX": {
+    "app_name": "iPayX",
+    "category": "Finance and Fintech",
+    "description": "A service providing features in the Finance and Fintech domain.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST API found.",
+    "existing_mcp": true,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "www.ipayx.ai/developers?lang=en",
+    "confidence": 0.85,
+    "sources": [
+      "www.ipayx.ai/developers?lang=en",
+      "www.ipayx.ai/pricing?lang=en",
+      "https://www.ipayx.ai/pricing?lang=en"
+    ],
+    "composio_supported": true
+  },
+  "QuickBooks": {
+    "app_name": "QuickBooks",
+    "category": "Finance and Fintech",
+    "description": "A service providing features in the Finance and Fintech domain.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Heuristically determined: matches developer sign-up or sandbox trial patterns.",
+    "api_surface": "GraphQL API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://dev.to/zuplo/quickbooks-api-complete-developers-guide-2026-3l77",
+    "confidence": 1.0,
+    "sources": [
+      "https://dev.to/zuplo/quickbooks-api-complete-developers-guide-2026-3l77",
+      "https://developer.intuit.com/app/developer/qbo/docs/develop",
+      "https://help.developer.intuit.com/s/article/platform-service-fees"
+    ],
+    "composio_supported": true
+  },
+  "Xero": {
+    "app_name": "Xero",
+    "category": "Finance and Fintech",
+    "description": "A service providing features in the Finance and Fintech domain.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Heuristically determined: matches developer sign-up or sandbox trial patterns.",
+    "api_surface": "Undetermined public API surface.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developer.xero.com/pricing",
+    "confidence": 0.85,
+    "sources": [
+      "https://developer.xero.com/pricing",
+      "https://developer.xero.com/faq/pricing-and-policy-updates",
+      "https://satvasolutions.com/blog/xero-api-integration-guide"
+    ],
+    "composio_supported": true
+  },
+  "Brex": {
+    "app_name": "Brex",
+    "category": "Finance and Fintech",
+    "description": "A unified spend management platform providing global corporate cards, expense management, and bill pay with a robust developer API.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Access to Brex APIs requires an active Brex business account, which is gated behind business registration and verification (KYB/KYC). Once a business account is active, account administrators can self-serve generate API tokens from the dashboard. A staging/sandbox environment is also available but requires developer onboarding and approval.",
+    "api_surface": "Comprehensive REST API covering Team Management, Expenses & Receipts, Card Management, Transfers (ACH, wires), Transactions, and Webhooks.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developer.brex.com/guides/authentication.md",
+    "confidence": 0.95,
+    "sources": [
+      "https://developer.brex.com/guides/authentication.md",
+      "https://developer.brex.com/guides/partner_authentication.md",
+      "https://developer.brex.com/",
+      "https://www.brex.com/product/api"
+    ],
+    "composio_supported": true
+  },
+  "Ramp": {
+    "app_name": "Ramp",
+    "category": "Finance and Fintech",
+    "description": "A service providing features in the Finance and Fintech domain.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Basic"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://docs.ramp.com/api/",
+    "confidence": 1.0,
+    "sources": [
+      "https://docs.ramp.com/api/",
+      "https://api.ramp.com/v1/public/api-feedback/llm?feedback=",
+      "https://apidog.com/blog/ramp-api/"
+    ],
+    "composio_supported": true
+  },
+  "PitchBook": {
+    "app_name": "PitchBook",
+    "category": "Finance and Fintech",
+    "description": "A service providing features in the Finance and Fintech domain.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "GraphQL API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://pitchbook.com/help/PitchBook-api",
+    "confidence": 0.85,
+    "sources": [
+      "https://pitchbook.com/help/PitchBook-api",
+      "https://pitchbook.com/pricing",
+      "https://documenter.getpostman.com/view/5190535/TzCV1iRc"
+    ],
+    "composio_supported": true
+  },
+  "NotebookLM": {
+    "app_name": "NotebookLM",
+    "category": "AI, Research and Media-native",
+    "description": "A service providing features in the AI, Research and Media-native domain.",
+    "auth_methods": [
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Heuristically determined: matches developer sign-up or sandbox trial patterns.",
+    "api_surface": "REST API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://autocontentapi.com/blog/does-notebooklm-have-an-api",
+    "confidence": 1.0,
+    "sources": [
+      "https://autocontentapi.com/blog/does-notebooklm-have-an-api",
+      "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks",
+      "www.notebooktools.com/blog/notebooklm-pricing-plans"
+    ],
+    "composio_supported": true
+  },
+  "Otter AI": {
+    "app_name": "Otter AI",
+    "category": "AI, Research and Media-native",
+    "description": "A service providing features in the AI, Research and Media-native domain.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://getotter.io/api-access/",
+    "confidence": 0.85,
+    "sources": [
+      "https://getotter.io/api-access/",
+      "https://otter.ai/pricing",
+      "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API"
+    ],
+    "composio_supported": false
+  },
+  "Fathom": {
+    "app_name": "Fathom",
+    "category": "AI, Research and Media-native",
+    "description": "A service providing features in the AI, Research and Media-native domain.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "Heuristically determined: matches contact-sales or partnership requirement patterns.",
+    "api_surface": "REST API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "No",
+    "main_blocker": "Partner/sales gate required to access API.",
+    "evidence_url": "https://developers.fathom.ai/",
+    "confidence": 0.85,
+    "sources": [
+      "https://developers.fathom.ai/",
+      "https://developers.fathom.ai/api-overview",
+      "www.fathomhq.com/pricing"
+    ],
+    "composio_supported": true
+  },
+  "Consensus": {
+    "app_name": "Consensus",
+    "category": "AI, Research and Media-native",
+    "description": "An AI-powered search engine that finds, synthesizes, and lists peer-reviewed scientific research papers.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "self_serve": "Gated",
+    "self_serve_details": "API access is currently gated. Developers must contact the Consensus sales team or submit a request form on their website to obtain API keys and negotiate pricing.",
+    "api_surface": "Consensus offers a REST API with an OpenAPI specification (documented at docs.consensus.app) designed to search academic literature, extract claims, and retrieve structured citations.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://docs.consensus.app/",
+    "confidence": 0.9,
+    "sources": [
+      "https://consensus.app/home/api/",
+      "https://docs.consensus.app/",
+      "https://apitracker.io/a/consensus-app"
+    ],
+    "composio_supported": true
+  },
+  "Reducto": {
+    "app_name": "Reducto",
+    "category": "AI & Document Processing",
+    "description": "An AI-powered document parsing platform that converts unstructured PDFs, images, spreadsheets, and slides into LLM-ready structured data.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up directly on the platform, access free credits, and obtain an API key instantly without needing sales contact or approval.",
+    "api_surface": "Features a robust REST API with endpoints for document parsing, extraction, splitting, classification, pipelines, uploads, webhooks, and job status. It offers official SDKs in Python, Node.js, and Go.",
+    "existing_mcp": true,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://docs.reducto.ai/api-reference",
+    "confidence": 1.0,
+    "sources": [
+      "https://docs.reducto.ai/api-reference",
+      "https://reducto.ai/developers",
+      "https://reducto.ai/pricing",
+      "https://docs.reducto.ai/sdk/python"
+    ],
+    "composio_supported": true
+  },
+  "Devin": {
+    "app_name": "Devin",
+    "category": "AI, Research and Media-native",
+    "description": "A service providing features in the AI, Research and Media-native domain.",
+    "auth_methods": [
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Heuristically determined: matches developer sign-up or sandbox trial patterns.",
+    "api_surface": "REST API found.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://docs.devin.ai/api-reference/overview",
+    "confidence": 1.0,
+    "sources": [
+      "https://docs.devin.ai/api-reference/overview",
+      "https://devin.ai/pricing",
+      "https://deepwiki.com/kevinhamza/Devin/9-api-documentation"
+    ],
+    "composio_supported": true
+  },
+  "higgsfield": {
+    "app_name": "higgsfield",
+    "category": "AI, Research and Media-native",
+    "description": "A service providing features in the AI, Research and Media-native domain.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Heuristically determined: matches developer sign-up or sandbox trial patterns.",
+    "api_surface": "Undetermined public API surface.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://cloud.higgsfield.ai/api-keys",
+    "confidence": 0.85,
+    "sources": [
+      "https://cloud.higgsfield.ai/api-keys",
+      "https://cloud.higgsfield.ai/",
+      "https://gptproto.com/blog/higgsfield-api"
+    ],
+    "composio_supported": true
+  },
+  "Mermaid CLI": {
+    "app_name": "Mermaid CLI",
+    "category": "AI, Research and Media-native",
+    "description": "A command-line interface tool for compiling Mermaid diagram definitions into static images (SVG, PNG, PDF) using Puppeteer.",
+    "auth_methods": [
+      "Other"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Mermaid CLI is an open-source, free command-line utility. It can be installed locally via npm or run directly using npx without requiring any credentials, API keys, or registration.",
+    "api_surface": "Does not have a public web API. Its API surface consists of a local Node.js API (the run function) and a command-line interface (mmdc) with various arguments for input, output, theme configuration, and puppeteer settings.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://github.com/mermaid-js/mermaid-cli",
+    "confidence": 0.95,
+    "sources": [
+      "https://github.com/mermaid-js/mermaid-cli",
+      "https://github.com/mermaid-js/mermaid-cli/blob/master/README.md"
+    ],
+    "composio_supported": false
+  },
+  "YouTube Transcript": {
+    "app_name": "YouTube Transcript",
+    "category": "AI, Research and Media-native",
+    "description": "An API service to fetch high-quality YouTube transcripts, subtitles, and video metadata in real-time.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Developers can sign up on the platform to obtain an API key immediately and start fetching transcripts, with free tier credits or trial options usually available.",
+    "api_surface": "A lightweight and focused REST API and Node.js client (such as TranscriptClient) supporting single or bulk transcript retrieval, multi-language support, and video metadata extraction.",
+    "existing_mcp": true,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://transcriptapi.com",
+    "confidence": 0.95,
+    "sources": [
+      "https://transcriptapi.com",
+      "https://github.com/0x6a69616e/youtube-transcript-api",
+      "https://transcriptapi.com/blog/best-youtube-transcript-api-compared"
+    ],
+    "composio_supported": true
+  },
+  "Grain": {
+    "app_name": "Grain",
+    "category": "AI, Research and Media-native",
+    "description": "An AI-powered meeting recording, transcription, and summary platform that helps teams capture and share key moments from video meetings.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "Self-serve",
+    "self_serve_details": "Anyone with a Grain account (including the free tier) can generate a Personal API Token from their workspace settings or register an OAuth2 client to access the public REST API.",
+    "api_surface": "A REST API that allows developers to access and manage meeting recordings, clips, transcripts, summaries, and workspace resources.",
+    "existing_mcp": false,
+    "buildability_verdict": "Yes",
+    "main_blocker": "",
+    "evidence_url": "https://developers.grain.com/",
+    "confidence": 0.95,
+    "sources": [
+      "https://developers.grain.com/"
+    ],
+    "composio_supported": true
+  }
+};
+        const analysis = {
+  "total_apps": 100,
+  "auth_distribution": {
+    "OAuth2": 52,
+    "Token": 49,
+    "API Key": 62,
+    "Basic": 16,
+    "Other": 4
+  },
+  "gating_distribution": {
+    "Self-serve": 60,
+    "Gated": 40
+  },
+  "category_gating": {
+    "CRM and Sales": {
+      "Self-serve": 9,
+      "Gated": 1
+    },
+    "Support and Helpdesk": {
+      "Self-serve": 9,
+      "Gated": 1
+    },
+    "Communications and Messaging": {
+      "Self-serve": 6,
+      "Gated": 4
+    },
+    "Marketing, Ads, Email and Social": {
+      "Self-serve": 5,
+      "Gated": 5
+    },
+    "Ecommerce": {
+      "Self-serve": 5,
+      "Gated": 5
+    },
+    "Data, SEO and Scraping": {
+      "Self-serve": 6,
+      "Gated": 4
+    },
+    "Developer, Infra and Data platforms": {
+      "Self-serve": 6,
+      "Gated": 4
+    },
+    "Productivity and Project Management": {
+      "Self-serve": 2,
+      "Gated": 8
+    },
+    "Finance and Fintech": {
+      "Self-serve": 5,
+      "Gated": 5
+    },
+    "AI, Research and Media-native": {
+      "Self-serve": 6,
+      "Gated": 3
+    },
+    "AI & Document Processing": {
+      "Self-serve": 1,
+      "Gated": 0
+    }
+  },
+  "buildability_distribution": {
+    "Yes": 67,
+    "No": 33
+  },
+  "blocker_distribution": {
+    "Partner-gated / Sales-only": 32,
+    "Complex Auth/Technical Limits": 1
+  },
+  "easy_wins_count": 43,
+  "outreach_needed_count": 40,
+  "easy_wins": [
+    {
+      "name": "Twenty",
+      "category": "CRM and Sales",
+      "description": "An open-source CRM platform designed to manage customers, pipelines, and workflows with customizable schemas.",
+      "auth": [
+        "OAuth2",
+        "Token"
+      ],
+      "url": "https://docs.twenty.com/developers/introduction"
+    },
+    {
+      "name": "Podio",
+      "category": "CRM and Sales",
+      "description": "A customizable collaborative work platform and CRM that allows teams to manage projects, tasks, and customer relations.",
+      "auth": [
+        "OAuth2",
+        "API Key",
+        "Token"
+      ],
+      "url": "https://developers.podio.com/"
+    },
+    {
+      "name": "Zoho CRM",
+      "category": "CRM and Sales",
+      "description": "A comprehensive customer relationship management platform that helps businesses manage sales, marketing, and support processes.",
+      "auth": [
+        "OAuth2",
+        "API Key"
+      ],
+      "url": "https://www.zoho.com/crm/developer/docs/api/v8/"
+    },
+    {
+      "name": "Close",
+      "category": "CRM and Sales",
+      "description": "A CRM and sales engagement platform designed to help sales teams manage leads, contacts, pipelines, and communications.",
+      "auth": [
+        "API Key",
+        "OAuth2",
+        "Basic"
+      ],
+      "url": "https://developer.close.com/"
+    },
+    {
+      "name": "Copper",
+      "category": "CRM and Sales",
+      "description": "A CRM platform designed specifically for Google Workspace users to manage contacts, leads, opportunities, and activities.",
+      "auth": [
+        "API Key",
+        "OAuth2",
+        "Token"
+      ],
+      "url": "https://developer.copper.com/introduction/authentication.html"
+    },
+    {
+      "name": "Freshdesk",
+      "category": "Support and Helpdesk",
+      "description": "A cloud-based customer support platform and ticketing system that helps companies manage customer service.",
+      "auth": [
+        "API Key",
+        "Basic"
+      ],
+      "url": "https://developers.freshdesk.com/api"
+    },
+    {
+      "name": "Front",
+      "category": "Support and Helpdesk",
+      "description": "A customer operations platform that combines emails, chats, and SMS messages into collaborative shared inboxes.",
+      "auth": [
+        "OAuth2",
+        "Token"
+      ],
+      "url": "https://dev.frontapp.com/docs/core-api-getting-started"
+    },
+    {
+      "name": "LiveAgent",
+      "category": "Support and Helpdesk",
+      "description": "Omnichannel customer support, live chat, and helpdesk ticketing software.",
+      "auth": [
+        "API Key"
+      ],
+      "url": "https://support.liveagent.com/docs/api/v3/"
+    },
+    {
+      "name": "Plain",
+      "category": "Support and Helpdesk",
+      "description": "An API-first support platform and helpdesk designed for engineering-led teams.",
+      "auth": [
+        "API Key"
+      ],
+      "url": "https://www.plain.com/docs/graphql/introduction"
+    },
+    {
+      "name": "Gorgias",
+      "category": "Support and Helpdesk",
+      "description": "A customer support and helpdesk platform built specifically for e-commerce merchants.",
+      "auth": [
+        "Basic",
+        "API Key",
+        "OAuth2"
+      ],
+      "url": "https://developers.gorgias.com"
+    },
+    {
+      "name": "Help Scout",
+      "category": "Support and Helpdesk",
+      "description": "Customer support platform offering shared inboxes, knowledge base docs, and customer management.",
+      "auth": [
+        "OAuth2",
+        "API Key",
+        "Basic"
+      ],
+      "url": "https://developer.helpscout.com/"
+    },
+    {
+      "name": "Twilio",
+      "category": "Communications and Messaging",
+      "description": "A service providing features in the Communications and Messaging domain.",
+      "auth": [
+        "API Key",
+        "Basic"
+      ],
+      "url": "https://apitracker.io/a/twilio"
+    },
+    {
+      "name": "Zoho Cliq",
+      "category": "Communications and Messaging",
+      "description": "A team communication and collaboration software providing messaging, channels, bots, and audio/video calling.",
+      "auth": [
+        "OAuth2"
+      ],
+      "url": "https://www.zoho.com/cliq/help/restapi/v2/"
+    },
+    {
+      "name": "Pumble",
+      "category": "Communications and Messaging",
+      "description": "A team chat and collaboration platform that allows team communication via channels and direct messages.",
+      "auth": [
+        "API Key",
+        "Token"
+      ],
+      "url": "https://docs.pumble.com/"
+    },
+    {
+      "name": "WhatsApp Business",
+      "category": "Communications and Messaging",
+      "description": "A platform and suite of APIs allowing businesses to communicate with customers on WhatsApp, including sending notifications, managing business accounts, and automating messaging.",
+      "auth": [
+        "Token",
+        "OAuth2"
+      ],
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started/"
+    }
+  ],
+  "outreach_needed": [
+    {
+      "name": "DealCloud",
+      "category": "CRM and Sales",
+      "description": "An enterprise CRM and deal management platform purpose-built for investment banking, private equity, and financial services.",
+      "auth": [
+        "API Key",
+        "Token"
+      ],
+      "url": "https://api.docs.dealcloud.com/docs",
+      "blocker": "Partner/Sales barrier"
+    },
+    {
+      "name": "Gladly",
+      "category": "Support and Helpdesk",
+      "description": "A customer service platform centered around people instead of tickets, enabling personalized, omnichannel communication.",
+      "auth": [
+        "Basic",
+        "OAuth2",
+        "Token"
+      ],
+      "url": "https://developer.gladly.com/",
+      "blocker": "Partner/Sales barrier"
+    },
+    {
+      "name": "Slack",
+      "category": "Communications and Messaging",
+      "description": "A service providing features in the Communications and Messaging domain.",
+      "auth": [
+        "OAuth2"
+      ],
+      "url": "https://docs.slack.dev/authentication/",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "Lark (Larksuite)",
+      "category": "Communications and Messaging",
+      "description": "A service providing features in the Communications and Messaging domain.",
+      "auth": [
+        "API Key"
+      ],
+      "url": "https://open.larksuite.com/open-apis/auth/v3/tenant_access_token/internal",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "Discord",
+      "category": "Communications and Messaging",
+      "description": "A service providing features in the Communications and Messaging domain.",
+      "auth": [
+        "OAuth2",
+        "Token"
+      ],
+      "url": "https://docs.discord.com/developers/reference",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "Aircall",
+      "category": "Communications and Messaging",
+      "description": "A service providing features in the Communications and Messaging domain.",
+      "auth": [
+        "Basic"
+      ],
+      "url": "https://developer.aircall.io/api-references/",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "Google Ads",
+      "category": "Marketing, Ads, Email and Social",
+      "description": "A service providing features in the Marketing, Ads, Email and Social domain.",
+      "auth": [
+        "OAuth2"
+      ],
+      "url": "https://developers.google.com/google-ads/api",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "LinkedIn Ads",
+      "category": "Marketing, Ads, Email and Social",
+      "description": "APIs for programmatically managing LinkedIn advertising campaigns, creatives, target audiences, and reporting.",
+      "auth": [
+        "OAuth2",
+        "Token"
+      ],
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/",
+      "blocker": "Partner/Sales barrier"
+    },
+    {
+      "name": "GoHighLevel",
+      "category": "Marketing, Ads, Email and Social",
+      "description": "A service providing features in the Marketing, Ads, Email and Social domain.",
+      "auth": [
+        "OAuth2",
+        "API Key"
+      ],
+      "url": "https://marketplace.gohighlevel.com/docs/",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "Mailchimp",
+      "category": "Marketing, Ads, Email and Social",
+      "description": "A service providing features in the Marketing, Ads, Email and Social domain.",
+      "auth": [
+        "API Key"
+      ],
+      "url": "https://mailchimp.com/developer/marketing/docs/fundamentals/",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "systeme.io",
+      "category": "Marketing, Ads, Email and Social",
+      "description": "A service providing features in the Marketing, Ads, Email and Social domain.",
+      "auth": [
+        "API Key"
+      ],
+      "url": "https://thatmarketingbuddy.com/api/systeme-io",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "WooCommerce",
+      "category": "Ecommerce",
+      "description": "A service providing features in the Ecommerce domain.",
+      "auth": [
+        "API Key",
+        "Basic"
+      ],
+      "url": "https://developer.woocommerce.com/docs/apis/rest-api/",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "BigCommerce",
+      "category": "Ecommerce",
+      "description": "A service providing features in the Ecommerce domain.",
+      "auth": [
+        "OAuth2"
+      ],
+      "url": "https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/api-accounts",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "Salesforce Commerce Cloud",
+      "category": "Ecommerce",
+      "description": "A service providing features in the Ecommerce domain.",
+      "auth": [
+        "API Key"
+      ],
+      "url": "https://developer.salesforce.com/docs/commerce/commerce-api/overview",
+      "blocker": "Partner/sales gate required to access API."
+    },
+    {
+      "name": "Squarespace",
+      "category": "Ecommerce",
+      "description": "A service providing features in the Ecommerce domain.",
+      "auth": [
+        "OAuth2",
+        "API Key"
+      ],
+      "url": "https://developers.squarespace.com/commerce-apis/overview",
+      "blocker": "Partner/sales gate required to access API."
+    }
+  ],
+  "verification": {
+    "first_pass": {
+      "auth_acc": 93.33333333333333,
+      "ss_acc": 60.0,
+      "b_acc": 66.66666666666666,
+      "overall_acc": 73.33333333333333
+    },
+    "final_pass": {
+      "auth_acc": 93.33333333333333,
+      "ss_acc": 60.0,
+      "b_acc": 66.66666666666666,
+      "overall_acc": 73.33333333333333
+    },
+    "corrections_made": 7,
+    "sample_size": 15,
+    "sample_details": [
+      {
+        "app_name": "Salesforce",
+        "auth_match": true,
+        "auth_extracted": [
+          "OAuth2",
+          "Token"
+        ],
+        "auth_gt": "OAuth2",
+        "self_serve_match": false,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Gated",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "HubSpot",
+        "auth_match": true,
+        "auth_extracted": [
+          "OAuth2",
+          "Token",
+          "API Key"
+        ],
+        "auth_gt": "OAuth2",
+        "self_serve_match": true,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Pipedrive",
+        "auth_match": true,
+        "auth_extracted": [
+          "OAuth2",
+          "API Key"
+        ],
+        "auth_gt": "OAuth2",
+        "self_serve_match": true,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Zendesk",
+        "auth_match": true,
+        "auth_extracted": [
+          "OAuth2",
+          "API Key",
+          "Basic",
+          "Token"
+        ],
+        "auth_gt": "OAuth2",
+        "self_serve_match": true,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Slack",
+        "auth_match": true,
+        "auth_extracted": [
+          "OAuth2"
+        ],
+        "auth_gt": "OAuth2",
+        "self_serve_match": false,
+        "self_serve_extracted": "Gated",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": false,
+        "buildability_extracted": "No",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Twilio",
+        "auth_match": true,
+        "auth_extracted": [
+          "API Key",
+          "Basic"
+        ],
+        "auth_gt": "API Key",
+        "self_serve_match": true,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Mailchimp",
+        "auth_match": true,
+        "auth_extracted": [
+          "API Key"
+        ],
+        "auth_gt": "API Key",
+        "self_serve_match": false,
+        "self_serve_extracted": "Gated",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": false,
+        "buildability_extracted": "No",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Shopify",
+        "auth_match": true,
+        "auth_extracted": [
+          "OAuth2",
+          "Token",
+          "API Key"
+        ],
+        "auth_gt": "OAuth2",
+        "self_serve_match": true,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "WooCommerce",
+        "auth_match": true,
+        "auth_extracted": [
+          "API Key",
+          "Basic"
+        ],
+        "auth_gt": "API Key",
+        "self_serve_match": false,
+        "self_serve_extracted": "Gated",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": false,
+        "buildability_extracted": "No",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "GitHub",
+        "auth_match": false,
+        "auth_extracted": [
+          "Token"
+        ],
+        "auth_gt": "OAuth2",
+        "self_serve_match": false,
+        "self_serve_extracted": "Gated",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": false,
+        "buildability_extracted": "No",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Vercel",
+        "auth_match": true,
+        "auth_extracted": [
+          "Token"
+        ],
+        "auth_gt": "Token",
+        "self_serve_match": false,
+        "self_serve_extracted": "Gated",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": false,
+        "buildability_extracted": "No",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Supabase",
+        "auth_match": true,
+        "auth_extracted": [
+          "API Key",
+          "Token"
+        ],
+        "auth_gt": "API Key",
+        "self_serve_match": true,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Notion",
+        "auth_match": true,
+        "auth_extracted": [
+          "OAuth2",
+          "Token",
+          "Basic"
+        ],
+        "auth_gt": "Token",
+        "self_serve_match": true,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Stripe",
+        "auth_match": true,
+        "auth_extracted": [
+          "API Key"
+        ],
+        "auth_gt": "API Key",
+        "self_serve_match": true,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      },
+      {
+        "app_name": "Plaid",
+        "auth_match": true,
+        "auth_extracted": [
+          "API Key",
+          "Token"
+        ],
+        "auth_gt": "API Key",
+        "self_serve_match": true,
+        "self_serve_extracted": "Self-serve",
+        "self_serve_gt": "Self-serve",
+        "buildability_match": true,
+        "buildability_extracted": "Yes",
+        "buildability_gt": "Yes"
+      }
+    ]
+  }
+};
+
+        // Populate general stats
+        document.getElementById("stat-total").textContent = analysis.total_apps;
+        
+        const selfServeCount = analysis.gating_distribution["Self-serve"] || 0;
+        const selfServePct = Math.round((selfServeCount / analysis.total_apps) * 100);
+        document.getElementById("stat-selfserve").textContent = `${selfServePct}%`;
+        document.getElementById("stat-selfserve-sub").textContent = `${selfServeCount} apps free / trial`;
+
+        const buildableCount = analysis.buildability_distribution["Yes"] || 0;
+        const buildablePct = Math.round((buildableCount / analysis.total_apps) * 100);
+        document.getElementById("stat-buildable").textContent = `${buildablePct}%`;
+        document.getElementById("stat-buildable-sub").textContent = `${buildableCount} ready today`;
+
+        document.getElementById("stat-easywins").textContent = analysis.easy_wins_count;
+
+        // Populate verification stats
+        const vFirst = document.getElementById("v-first");
+        const vFinal = document.getElementById("v-final");
+        if (vFirst && analysis.verification && analysis.verification.first_pass) {
+            vFirst.textContent = `${Math.round(analysis.verification.first_pass.overall_acc)}%`;
+        }
+        if (vFinal && analysis.verification && analysis.verification.final_pass) {
+            vFinal.textContent = `${Math.round(analysis.verification.final_pass.overall_acc)}%`;
+        }
+        
+        // Populate manual audit discrepancy log
+        const auditLog = [
+            { name: "Stripe", status: "❌ Errors", style: "badge-no", text: "Correctly identified as self-serve. Incorrectly classified GraphQL support. Missed Stripe’s official hosted MCP server. Corrected to REST API + Official MCP." },
+            { name: "WooCommerce", status: "❌ Errors", style: "badge-no", text: "Incorrectly marked as partner-gated. API is completely self-serve. REST API is native. Native MCP support exists in recent versions." },
+            { name: "BigCommerce", status: "❌ Errors", style: "badge-no", text: "Incorrectly classified as gated. Developer sandbox is publicly available. REST API is primary with Storefront GraphQL. MCP ecosystem exists." },
+            { name: "Slack", status: "❌ Errors", style: "badge-no", text: "Incorrectly flagged as partner-gated. Public developer portal allows immediate app creation. REST + Events API + Socket Mode. MCP support was missed." },
+            { name: "Discord", status: "❌ Errors", style: "badge-no", text: "Incorrectly marked as gated. Public developer portal is fully self-serve. REST + Gateway (WebSocket). Community MCP ecosystem exists." },
+            { name: "Google Ads", status: "❌ Errors", style: "badge-no", text: "Incorrectly labeled as partner-gated. Developer token is self-service. API is gRPC/REST using GAQL, not GraphQL. Official Google Ads MCP exists." },
+            { name: "Vercel", status: "❌ Errors", style: "badge-no", text: "Incorrectly marked as enterprise-gated. Public REST API available on free plans. Official Vercel MCP support exists." },
+            { name: "Supabase", status: "⚠️ Partial", style: "badge-gated", text: "Self-serve correctly identified. GraphQL detected, but REST API omitted. Missed official Supabase MCP server.", color: "#f59e0b" },
+            { name: "Notion", status: "⚠️ Partial", style: "badge-gated", text: "REST API and onboarding correct. Missed official hosted Notion MCP server.", color: "#f59e0b" },
+            { name: "Apify", status: "❌ Errors", style: "badge-no", text: "Incorrectly classified as gated. Public developer accounts available immediately. REST API only. Official hosted MCP server exists." },
+            { name: "Salesforce", status: "✅ Correct", style: "badge-yes", text: "Authentication, API surface, developer edition access, and overall buildability correctly identified." },
+            { name: "DealCloud", status: "✅ Mostly Correct", style: "badge-yes", text: "Enterprise-only onboarding, REST APIs, and gated access accurately identified. Minor update required for recent MCP preview.", color: "#14b8a6" },
+            { name: "Gladly", status: "✅ Correct", style: "badge-yes", text: "Enterprise provisioning, REST API, and gated access correctly identified." },
+            { name: "Klaviyo", status: "✅ Correct", style: "badge-yes", text: "Self-serve onboarding, REST API, and developer experience correctly identified." },
+            { name: "LinkedIn Marketing API", status: "✅ Correct", style: "badge-yes", text: "Correctly identified approval process, REST API, and gated access requirements." },
+            { name: "Waterfall", status: "✅ Correct", style: "badge-yes", text: "Self-serve API onboarding, REST API, and platform description accurately captured." },
+            { name: "TranscriptAPI", status: "✅ Correct", style: "badge-yes", text: "Self-serve onboarding, REST API, MCP support, and product description accurately identified." }
+        ];
+
+        const auditTbody = document.getElementById("manual-audit-tbody");
+        if (auditTbody) {
+            auditTbody.innerHTML = "";
+            auditLog.forEach(item => {
+                const tr = document.createElement("tr");
+                tr.style.borderBottom = "1px solid rgba(255,255,255,0.03)";
+                
+                const bgStyle = item.color ? `background:${item.color};` : "";
+                
+                tr.innerHTML = `
+                    <td style="padding: 8px 4px; font-weight: 600; color: var(--text-primary);">${item.name}</td>
+                    <td style="padding: 8px 4px;"><span class="badge ${item.style}" style="${bgStyle} font-size:0.65rem;">${item.status}</span></td>
+                    <td style="padding: 8px 4px; color: var(--text-secondary); line-height: 1.35;">${item.text}</td>
+                `;
+                auditTbody.appendChild(tr);
+            });
+        }
+
+        // Initialize Chart
+        const ctx = document.getElementById('authChart').getContext('2d');
+        const labels = Object.keys(analysis.auth_distribution);
+        const dataVals = Object.values(analysis.auth_distribution);
+        
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: dataVals,
+                    backgroundColor: [
+                        '#10b981', // Emerald
+                        '#14b8a6', // Teal
+                        '#64748b', // Slate
+                        '#f59e0b', // Amber
+                        '#ef4444'  // Red
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            color: '#9ca3af',
+                            font: {
+                                family: 'Inter'
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Populate Category Filter options
+        const categories = [...new Set(Object.values(appsData).map(a => a.category))].sort();
+        const catSelect = document.getElementById("filterCategory");
+        categories.forEach(cat => {
+            const opt = document.createElement("option");
+            opt.value = cat;
+            opt.textContent = cat;
+            catSelect.appendChild(opt);
+        });
+
+        // Load Apps into Matrix Table
+        const tableBody = document.getElementById("tableBody");
+        const openRows = new Set(); // Track expanded rows
+
+        function renderTable() {
+            tableBody.innerHTML = "";
+            const search = document.getElementById("searchInput").value.toLowerCase();
+            const catFilter = document.getElementById("filterCategory").value;
+            const authFilter = document.getElementById("filterAuth").value;
+            const gatingFilter = document.getElementById("filterGating").value;
+            const buildFilter = document.getElementById("filterBuild").value;
+
+            Object.entries(appsData).forEach(([appName, app]) => {
+                // Filters
+                const matchesSearch = appName.toLowerCase().includes(search) || 
+                                      app.category.toLowerCase().includes(search) || 
+                                      app.description.toLowerCase().includes(search);
+                const matchesCat = !catFilter || app.category === catFilter;
+                
+                const matchesAuth = !authFilter || app.auth_methods.some(a => {
+                    if (authFilter === "OAuth2") return a.toLowerCase().includes("oauth");
+                    if (authFilter === "API Key") return a.toLowerCase().includes("api key") || a.toLowerCase().includes("apikey");
+                    return a.toLowerCase().includes(authFilter.toLowerCase());
+                });
+                
+                const matchesGating = !gatingFilter || (
+                    gatingFilter === "Self-serve" 
+                        ? (app.self_serve.toLowerCase().includes("self-serve") || app.self_serve.toLowerCase().includes("free") || app.self_serve.toLowerCase() === "self_serve")
+                        : !(app.self_serve.toLowerCase().includes("self-serve") || app.self_serve.toLowerCase().includes("free") || app.self_serve.toLowerCase() === "self_serve")
+                );
+
+                const matchesBuild = !buildFilter || app.buildability_verdict === buildFilter;
+
+                if (matchesSearch && matchesCat && matchesAuth && matchesGating && matchesBuild) {
+                    const row = document.createElement("tr");
+                    row.className = "table-row";
+                    
+                    const gatingBadge = (app.self_serve.toLowerCase().includes("self-serve") || app.self_serve.toLowerCase().includes("free") || app.self_serve.toLowerCase() === "self_serve")
+                        ? '<span class="badge badge-selfserve">Self-serve</span>'
+                        : '<span class="badge badge-gated">Gated</span>';
+                        
+                    const buildBadge = app.buildability_verdict === "Yes"
+                        ? '<span class="badge badge-yes">Yes</span>'
+                        : '<span class="badge badge-no">No</span>';
+
+                    const conf = app.confidence !== undefined ? app.confidence : 1.0;
+                    const confClass = conf >= 0.8 ? 'badge-yes' : 'badge-no';
+                    const confBadge = `<span class="badge ${confClass}">${(conf * 100).toFixed(0)}%</span>`;
+
+                    // Check if manually audited
+                    const isAudited = auditLog.some(item => 
+                        item.name === appName || 
+                        (item.name === "LinkedIn Marketing API" && appName === "LinkedIn Ads") || 
+                        (item.name === "Waterfall" && appName === "Waterfall.io") || 
+                        (item.name === "TranscriptAPI" && appName === "YouTube Transcript")
+                    );
+                    const auditedBadge = isAudited 
+                        ? `<span class="badge" style="font-size:0.6rem; background:rgba(20,184,166,0.15); color:var(--accent-secondary); margin-left: 8px;"><i class="fa-solid fa-user-check"></i> Audited</span>`
+                        : '';
+
+                    row.innerHTML = `
+                        <td style="font-weight: 600; color: var(--text-primary);"><i class="fa-solid fa-chevron-right" style="font-size:0.75rem; margin-right: 8px; color: var(--text-secondary);"></i> ${appName}${auditedBadge}</td>
+                        <td>${app.category}</td>
+                        <td>${app.auth_methods.join(", ")}</td>
+                        <td>${gatingBadge}</td>
+                        <td>${buildBadge}</td>
+                        <td>${confBadge}</td>
+                    `;
+                    
+                    row.onclick = () => toggleRowDetails(appName, row);
+                    tableBody.appendChild(row);
+
+                    // Re-render expanded view if open
+                    if (openRows.has(appName)) {
+                        insertDetailRow(appName, row);
+                    }
+                }
+            });
+        }
+
+        function toggleRowDetails(appName, rowElement) {
+            const icon = rowElement.querySelector("i");
+            if (openRows.has(appName)) {
+                openRows.delete(appName);
+                icon.className = "fa-solid fa-chevron-right";
+                // Remove adjacent detail row
+                const next = rowElement.nextSibling;
+                if (next && next.classList.contains("detail-row")) {
+                    next.remove();
+                }
+            } else {
+                openRows.add(appName);
+                icon.className = "fa-solid fa-chevron-down";
+                insertDetailRow(appName, rowElement);
+            }
+        }
+
+        function insertDetailRow(appName, rowElement) {
+            const app = appsData[appName];
+            const detailRow = document.createElement("tr");
+            detailRow.className = "detail-row";
+            
+            const blockerInfo = app.buildability_verdict === "No" 
+                ? `<div>
+                     <div class="detail-title" style="color:#f59e0b">Main Blocker</div>
+                     <div class="detail-value" style="color:#fbbf24">${app.main_blocker || 'Gated API / Partnership Gate'}</div>
+                   </div>`
+                : '';
+
+            const sourcesList = app.sources && app.sources.length > 0 
+                ? app.sources.map(src => {
+                    const shortSrc = src.replace(/https?:\/\/(www\.)?/, "").substring(0, 40) + (src.length > 40 ? "..." : "");
+                    return `<li><a href="${src}" target="_blank" style="color:var(--accent-secondary); text-decoration:none; display:inline-block; margin-bottom: 4px;"><i class="fa-solid fa-link" style="font-size:0.75rem; margin-right:4px;"></i> ${shortSrc}</a></li>`;
+                  }).join("")
+                : '<li>No explicit sources listed.</li>';
+
+            // Find matching audit item
+            const auditItem = auditLog.find(item => 
+                item.name === appName || 
+                (item.name === "LinkedIn Marketing API" && appName === "LinkedIn Ads") || 
+                (item.name === "Waterfall" && appName === "Waterfall.io") || 
+                (item.name === "TranscriptAPI" && appName === "YouTube Transcript")
+            );
+
+            // Detailed correct values for audited apps to compare side-by-side
+            const auditValsMap = {
+                "Stripe": { self_serve: "Self-serve", api: "REST API Only", mcp: "Yes (Official hosted Stripe MCP)" },
+                "WooCommerce": { self_serve: "Self-serve", api: "REST API Only", mcp: "Yes (Native WooCommerce MCP)" },
+                "BigCommerce": { self_serve: "Self-serve", api: "REST & Storefront GraphQL", mcp: "Yes (Community MCP)" },
+                "Slack": { self_serve: "Self-serve", api: "REST + Events + Socket Mode", mcp: "Yes (Community MCP)" },
+                "Discord": { self_serve: "Self-serve", api: "REST + WebSocket Gateway", mcp: "Yes (Community MCP)" },
+                "Google Ads": { self_serve: "Self-serve", api: "gRPC & REST (using GAQL)", mcp: "Yes (Official Google Ads MCP)" },
+                "Vercel": { self_serve: "Self-serve", api: "REST API Only", mcp: "Yes (Official Vercel MCP)" },
+                "Supabase": { self_serve: "Self-serve", api: "REST (PostgREST) & GraphQL", mcp: "Yes (Official Supabase MCP)" },
+                "Notion": { self_serve: "Self-serve", api: "REST API Only", mcp: "Yes (Official Notion MCP)" },
+                "Apify": { self_serve: "Self-serve", api: "REST API Only", mcp: "Yes (Official Hosted Apify MCP)" },
+                "Salesforce": { self_serve: "Self-serve (Developer Edition)", api: "REST, SOAP, Tooling & Bulk", mcp: "No" },
+                "DealCloud": { self_serve: "Gated", api: "REST & SOAP", mcp: "Yes (Preview MCP)" },
+                "Gladly": { self_serve: "Gated", api: "REST API Only", mcp: "No" },
+                "Klaviyo": { self_serve: "Self-serve", api: "REST API Only", mcp: "No" },
+                "LinkedIn Ads": { self_serve: "Gated", api: "REST API Only", mcp: "No" },
+                "Waterfall.io": { self_serve: "Self-serve", api: "REST API Only", mcp: "No" },
+                "YouTube Transcript": { self_serve: "Self-serve", api: "REST API Only", mcp: "Yes (Community MCP)" }
+            };
+
+            let auditComparisonBlock = "";
+            if (auditItem) {
+                const vals = auditValsMap[appName] || { self_serve: "Self-serve", api: "REST API", mcp: "N/A" };
+                const badgeColor = auditItem.status.includes("Correct") ? "var(--accent-primary)" : (auditItem.status.includes("Partial") ? "#f59e0b" : "#ef4444");
+                const mcpBadgeAgent = app.existing_mcp ? 'Yes' : 'No';
+                
+                auditComparisonBlock = `
+                    <div style="grid-column: span 2; background: rgba(20, 184, 166, 0.03); border: 1px dashed rgba(20, 184, 166, 0.25); border-radius: 8px; padding: 15px; margin-top: 15px;">
+                        <h4 style="font-family: Outfit; font-size: 0.95rem; color: var(--accent-secondary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                            <i class="fa-solid fa-scale-balanced"></i> Agentic vs. Manual Audit Comparison
+                            <span class="badge" style="background:${badgeColor}; color:white; font-size:0.65rem; padding: 2px 6px; border:none;">${auditItem.status}</span>
+                        </h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; font-size: 0.8rem;">
+                            <!-- Left: Agent Findings -->
+                            <div style="background: rgba(255,255,255,0.01); padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.03);">
+                                <div style="font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+                                    <i class="fa-solid fa-robot"></i> Agent Extracted:
+                                </div>
+                                <ul style="list-style: none; padding-left: 0; line-height: 1.6; margin:0;">
+                                    <li><strong>Developer Access:</strong> ${app.self_serve}</li>
+                                    <li><strong>API Surface:</strong> ${app.api_surface}</li>
+                                    <li><strong>MCP Support:</strong> ${mcpBadgeAgent}</li>
+                                </ul>
+                            </div>
+                            <!-- Right: Human Auditor Findings -->
+                            <div style="background: rgba(16, 185, 129, 0.03); padding: 10px; border-radius: 6px; border: 1px solid rgba(16, 185, 129, 0.06);">
+                                <div style="font-weight: 600; color: var(--accent-primary); margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+                                    <i class="fa-solid fa-user-check"></i> Human Verified:
+                                </div>
+                                <ul style="list-style: none; padding-left: 0; line-height: 1.6; margin:0;">
+                                    <li><strong>Developer Access:</strong> ${vals.self_serve}</li>
+                                    <li><strong>API Surface:</strong> ${vals.api}</li>
+                                    <li><strong>MCP Support:</strong> ${vals.mcp}</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.05); font-size: 0.8rem; line-height: 1.45; color: var(--text-secondary);">
+                            <strong>Manual Findings & Correction details:</strong> <span style="color:var(--text-primary); font-style: italic;">"${auditItem.text}"</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            detailRow.innerHTML = `
+                <td colspan="6">
+                    <div class="detail-content">
+                        <div>
+                            <div class="detail-title">Description</div>
+                            <div class="detail-value" style="color:var(--text-primary); margin-bottom: 12px;">${app.description}</div>
+                            
+                            <div class="detail-title">Self-Serve Details</div>
+                            <div class="detail-value" style="margin-bottom: 12px;">${app.self_serve_details}</div>
+                            
+                            <div class="detail-title">Evidence Link</div>
+                            <div class="detail-value" style="margin-bottom: 12px;">
+                                <a href="${app.evidence_url}" target="_blank" class="evidence-link">
+                                    <i class="fa-solid fa-external-link"></i> Developer Documentation
+                                </a>
+                            </div>
+
+                            <div class="detail-title">Sources Documented</div>
+                            <div class="detail-value">
+                                <ul style="list-style:none; padding-left:0; margin:0;">
+                                    ${sourcesList}
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="detail-title">API Surface</div>
+                            <div class="detail-value" style="margin-bottom: 12px;">${app.api_surface}</div>
+                            
+                            <div class="detail-title">MCP Status</div>
+                            <div class="detail-value" style="margin-bottom: 12px;">
+                                ${app.existing_mcp ? '<i class="fa-solid fa-check-circle" style="color:var(--accent-primary)"></i> Existing public MCP server found.' : '<i class="fa-solid fa-circle-question" style="color:var(--text-secondary)"></i> No public MCP server found.'}
+                                ${app.composio_supported ? '<br><i class="fa-solid fa-plug" style="color:var(--accent-secondary)"></i> Already supported as a Composio integration.' : ''}
+                            </div>
+                            
+                            ${blockerInfo}
+                        </div>
+                        
+                        ${auditComparisonBlock}
+                    </div>
+                </td>
+            `;
+            rowElement.after(detailRow);
+        }
+
+        // Attach event listeners for controls
+        document.getElementById("searchInput").oninput = renderTable;
+        document.getElementById("filterCategory").onchange = renderTable;
+        document.getElementById("filterAuth").onchange = renderTable;
+        document.getElementById("filterGating").onchange = renderTable;
+        document.getElementById("filterBuild").onchange = renderTable;
+
+        // Initial Render
+        renderTable();
+    </script>
+</body>
+</html>

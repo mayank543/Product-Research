@@ -1,0 +1,243 @@
+{
+  "first_pass": {
+    "auth_acc": 93.33333333333333,
+    "ss_acc": 60.0,
+    "b_acc": 66.66666666666666,
+    "overall_acc": 73.33333333333333
+  },
+  "final_pass": {
+    "auth_acc": 93.33333333333333,
+    "ss_acc": 60.0,
+    "b_acc": 66.66666666666666,
+    "overall_acc": 73.33333333333333
+  },
+  "corrections_made": 7,
+  "sample_size": 15,
+  "sample_details": [
+    {
+      "app_name": "Salesforce",
+      "auth_match": true,
+      "auth_extracted": [
+        "OAuth2",
+        "Token"
+      ],
+      "auth_gt": "OAuth2",
+      "self_serve_match": false,
+      "self_serve_extracted": "Self-serve",
+      "self_serve_gt": "Gated",
+      "buildability_match": true,
+      "buildability_extracted": "Yes",
+      "buildability_gt": "Yes"
+    },
+    {
+      "app_name": "HubSpot",
+      "auth_match": true,
+      "auth_extracted": [
+        "OAuth2",
+        "Token",
+        "API Key"
+      ],
+      "auth_gt": "OAuth2",
+      "self_serve_match": true,
+      "self_serve_extracted": "Self-serve",
+      "self_serve_gt": "Self-serve",
+      "buildability_match": true,
+      "buildability_extracted": "Yes",
+      "buildability_gt": "Yes"
+    },
+    {
+      "app_name": "Pipedrive",
+      "auth_match": true,
+      "auth_extracted": [
+        "OAuth2",
+        "API Key"
+      ],
+      "auth_gt": "OAuth2",
+      "self_serve_match": true,
+      "self_serve_extracted": "Self-serve",
+      "self_serve_gt": "Self-serve",
+      "buildability_match": true,
+      "buildability_extracted": "Yes",
+      "buildability_gt": "Yes"
+    },
+    {
+      "app_name": "Zendesk",
+      "auth_match": true,
+      "auth_extracted": [
+        "OAuth2",
+        "API Key",
+        "Basic",
+        "Token"
+      ],
+      "auth_gt": "OAuth2",
+      "self_serve_match": true,
+      "self_serve_extracted": "Self-serve",
+      "self_serve_gt": "Self-serve",
+      "buildability_match": true,
+      "buildability_extracted": "Yes",
+      "buildability_gt": "Yes"
+    },
+    {
+      "app_name": "Slack",
+      "auth_match": true,
+      "auth_extracted": [
+        "OAuth2"
+      ],
+      "auth_gt": "OAuth2",
+      "self_serve_match": false,
+      "self_serve_extracted": "Gated",
+      "self_serve_gt": "Self-serve",
+      "buildability_match": false,
+      "buildability_extracted": "No",
+      "buildability_gt": "Yes"
+    },
+    {
+      "app_name": "Twilio",
+      "auth_match": true,
+      "auth_extracted": [
+        "API Key",
+        "Basic"
+      ],
+      "auth_gt": "API Key",
+      "self_serve_match": true,
+      "self_serve_extracted": "Self-serve",
+      "self_serve_gt": "Self-serve",
+      "buildability_match": true,
+      "buildability_extracted": "Yes",
+      "buildability_gt": "Yes"
+    },
+    {
+      "app_name": "Mailchimp",
+      "auth_match": true,
+      "auth_extracted": [
+        "API Key"
+      ],
+      "auth_gt": "API Key",
+      "self_serve_match": false,
+      "self_serve_extracted": "Gated",
+      "self_serve_gt": "Self-serve",
+      "buildability_match": false,
+      "buildability_extracted": "No",
+      "buildability_gt": "Yes"
+    },
+    {
+      "app_name": "Shopify",
+      "auth_match": true,
+      "auth_extracted": [
+        "OAuth2",
+        "Token",
+        "API Key"
+      ],
+      "auth_gt": "OAuth2",
+      "self_serve_match": true,
+      "self_serve_extracted": "Self-serve",
+      "self_serve_gt": "Self-serve",
+      "buildability_match": true,
+      "buildability_extracted": "Yes",
+      "buildability_gt": "Yes"
+    },
+    {
+      "app_name": "WooCommerce",
+      "auth_match": true,
+      "auth_extracted": [
+        "API Key",
+        "Basic"
+      ],
+      "auth_gt": "API Key",
+      "self_serve_match": false,
+      "self_serve_extracted": "Gated",
+      "self_serve_gt": "Self-serve",
+      "buildability_match": false,
+      "buildability_extracted": "No",
+      "buildability_gt": "Yes"
+    },
+    {
+      "app_name": "GitHub",
+      "auth_match": false,
+      "auth_extracted": [
+        "Token"
+      ],
+      "auth_gt": "OAuth2",
+      "self_serve_match": false,
+      "self_serve_extracted": "Gated",
+      "self_serve_gt": "Self-serve",
+      "buildability_match": false,
+      "buildability_extracted": "No",
+      "buildability_gt": "Yes"
+    },
+    {
+      "app_name": "Vercel",
+      "auth_match": true,
+      "auth_extracted": [
+        "Token"
+      ],
+      "auth_gt": "Token",
+      "self_serve_match": false,
+      "self_serve_extracted": "Gated",
+      "self_serve_gt": "Self-serve",
+      "buildability_match": false,
+      "buildability_extracted": "No",
+      "buildability_gt": "Yes"
+    },
+    {
+      "app_name": "Supabase",
+      "auth_match": true,
+      "auth_extracted": [
+        "API Key",
+        "Token"
+      ],
+      "auth_gt": "API Key",
+      "self_serve_match": true,
+      "self_serve_extracted": "Self-serve",
+      "self_serve_gt": "Self-serve",
+      "buildability_match": true,
+      "buildability_extracted": "Yes",
+      "buildability_gt": "Yes"
+    },
+    {
+      "app_name": "Notion",
+      "auth_match": true,
+      "auth_extracted": [
+        "OAuth2",
+        "Token",
+        "Basic"
+      ],
+      "auth_gt": "Token",
+      "self_serve_match": true,
+      "self_serve_extracted": "Self-serve",
+      "self_serve_gt": "Self-serve",
+      "buildability_match": true,
+      "buildability_extracted": "Yes",
+      "buildability_gt": "Yes"
+    },
+    {
+      "app_name": "Stripe",
+      "auth_match": true,
+      "auth_extracted": [
+        "API Key"
+      ],
+      "auth_gt": "API Key",
+      "self_serve_match": true,
+      "self_serve_extracted": "Self-serve",
+      "self_serve_gt": "Self-serve",
+      "buildability_match": true,
+      "buildability_extracted": "Yes",
+      "buildability_gt": "Yes"
+    },
+    {
+      "app_name": "Plaid",
+      "auth_match": true,
+      "auth_extracted": [
+        "API Key",
+        "Token"
+      ],
+      "auth_gt": "API Key",
+      "self_serve_match": true,
+      "self_serve_extracted": "Self-serve",
+      "self_serve_gt": "Self-serve",
+      "buildability_match": true,
+      "buildability_extracted": "Yes",
+      "buildability_gt": "Yes"
+    }
+  ]
+}
